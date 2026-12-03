@@ -1,4 +1,4 @@
-package com.example.movieslookupmanual
+package com.example.movieslookupmanual.fragments
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -7,6 +7,8 @@ import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.RecyclerView
+import com.example.movieslookupmanual.FavFragmentDirections
+import com.example.movieslookupmanual.R
 import com.example.movieslookupmanual.adapters.RVAdapter
 import com.example.movieslookupmanual.data.GeneralRVType
 
@@ -41,4 +43,3 @@ class FavFragment : Fragment() {
     }
 
 }
-
