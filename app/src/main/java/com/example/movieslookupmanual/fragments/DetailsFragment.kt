@@ -13,6 +13,7 @@ import androidx.core.content.ContextCompat
 import androidx.core.net.toUri
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.navArgs
+import com.bumptech.glide.Glide
 import com.example.movieslookupmanual.R
 import com.google.android.material.appbar.CollapsingToolbarLayout
 import com.google.android.material.floatingactionbutton.FloatingActionButton
@@ -36,7 +37,11 @@ class DetailsFragment : Fragment(R.layout.fragment_details) {
         // displaying data in the Views
         descView.text = item.desc
         detailsTopBar.title = item.title
-        posterView.setImageResource(item.poster)
+        // setting the image to the View with Glide
+        Glide.with(posterView)
+            .load(item.poster)
+            .centerCrop()
+            .into(posterView)
 
         // setting FAB icon and on click reaction
         val fabFav = view.findViewById<FloatingActionButton>(R.id.details_fab_favorites)
