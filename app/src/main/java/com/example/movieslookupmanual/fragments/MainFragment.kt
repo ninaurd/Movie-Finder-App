@@ -1,14 +1,17 @@
 package com.example.movieslookupmanual.fragments
 
 import android.os.Bundle
-import android.view.LayoutInflater
+import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
 import androidx.appcompat.widget.SearchView
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.RecyclerView
-import com.example.movieslookupmanual.MainFragmentDirections
+import androidx.transition.Scene
+import androidx.transition.Slide
+import androidx.transition.TransitionManager
+import androidx.transition.TransitionSet
 import com.example.movieslookupmanual.R
 import com.example.movieslookupmanual.adapters.RVAdapter
 import com.example.movieslookupmanual.data.FilmData
@@ -16,7 +19,7 @@ import com.example.movieslookupmanual.data.GeneralRVType
 import com.example.movieslookupmanual.data.SeriesData
 import java.util.Locale
 
-class MainFragment : Fragment() {
+class MainFragment : Fragment(R.layout.fragment_main) {
     // temporary fixed movies and series list - will be replaced with some server import
     val items: List<GeneralRVType> by lazy {
         listOf(
@@ -96,16 +99,26 @@ class MainFragment : Fragment() {
         )
     }
 
-    override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View? {
-        // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_main, container, false)
-    }
-
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+        val homeFragmentRoot = view.findViewById<ViewGroup>(
+            R.id.home_fragment_root
+        )
+
+        val scene = Scene.getSceneForLayout(
+            homeFragmentRoot,
+            R.layout.merge_home_screen_content,
+            requireContext()
+        )
+
+        val customTransition = TransitionSet().apply {
+            duration = 500
+            addTransition(Slide(Gravity.BOTTOM).addTarget(R.id.recycler))
+            addTransition(Slide(Gravity.TOP).addTarget(R.id.search_view))
+        }
+        TransitionManager.go(scene, customTransition)
+
         val recycler = view.findViewById<RecyclerView>(R.id.recycler)
         val searchBar = view.findViewById<SearchView>(R.id.search_view)
 

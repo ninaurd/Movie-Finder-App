@@ -2,9 +2,7 @@ package com.example.movieslookupmanual.fragments
 
 import android.content.Intent
 import android.os.Bundle
-import android.view.LayoutInflater
 import android.view.View
-import android.view.ViewGroup
 import android.view.animation.AnimationUtils
 import android.widget.ImageView
 import android.widget.TextView
@@ -15,23 +13,14 @@ import androidx.core.content.ContextCompat
 import androidx.core.net.toUri
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.navArgs
-import com.example.movieslookupmanual.DetailsFragmentArgs
 import com.example.movieslookupmanual.R
 import com.google.android.material.appbar.CollapsingToolbarLayout
 import com.google.android.material.floatingactionbutton.FloatingActionButton
 import com.google.android.material.snackbar.Snackbar
 
-class DetailsFragment : Fragment() {
+class DetailsFragment : Fragment(R.layout.fragment_details) {
 
     private val args: DetailsFragmentArgs by navArgs()
-
-    override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View {
-        // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_details, container, false)
-    }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -59,6 +48,19 @@ class DetailsFragment : Fragment() {
                 if (!item.isFav) {
                     setImageResource(R.drawable.ic_heart_full)
                     item.isFav = true
+                    setSnackBar(
+                        detailsTopBar,
+                        getString(R.string.added_to_fav)
+                    )
+                    {
+                        item.isFav = false
+                        fabFav.setImageResource(R.drawable.ic_heart_empty)
+                        Toast.makeText(
+                            requireContext(),
+                            R.string.removed_from_fav,
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }.show()
                 } else {
                     setImageResource(R.drawable.ic_heart_empty)
                     item.isFav = false
@@ -103,7 +105,8 @@ class DetailsFragment : Fragment() {
                 R.id.details_favourites -> setSnackBar(
                     detailsTopBar,
                     getString(R.string.added_to_fav)
-                ).show()
+                )
+                    .show()
 
                 R.id.details_for_later -> setSnackBar(
                     detailsTopBar,
@@ -134,14 +137,20 @@ class DetailsFragment : Fragment() {
 
     /* temporary method that prepares the snackbar and sets a default 'Cancel' toast - most probably
     will have to change this when actual actions on click will be implemented */
-    private fun setSnackBar(parent: View, message: String): Snackbar {
+    private fun setSnackBar(
+        parent: View, message: String, onUndo: () -> Unit = {
+            Toast.makeText(
+                requireContext(),
+                R.string.undone,
+                Toast.LENGTH_SHORT
+            ).show()
+        }
+    ): Snackbar {
         val snackbar = Snackbar.make(parent, message, Snackbar.LENGTH_SHORT)
         snackbar.apply {
             // default toast on click
             setAction(R.string.undo) {
-                Toast.makeText(
-                    requireContext(), R.string.undone, Toast.LENGTH_SHORT
-                ).show()
+                onUndo()
             }
             // white button color
             setActionTextColor(
