@@ -3,11 +3,9 @@ package com.example.movieslookupmanual.fragments
 import android.os.Bundle
 import android.view.Gravity
 import android.view.View
-import android.view.ViewGroup
 import androidx.appcompat.widget.SearchView
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
-import androidx.recyclerview.widget.RecyclerView
 import androidx.transition.Scene
 import androidx.transition.Slide
 import androidx.transition.TransitionManager
@@ -17,10 +15,15 @@ import com.example.movieslookupmanual.adapters.RVAdapter
 import com.example.movieslookupmanual.data.FilmData
 import com.example.movieslookupmanual.data.GeneralRVType
 import com.example.movieslookupmanual.data.SeriesData
+import com.example.movieslookupmanual.databinding.FragmentMainBinding
+import com.example.movieslookupmanual.databinding.MergeHomeScreenContentBinding
 import java.util.Locale
 
 class MainFragment : Fragment(R.layout.fragment_main) {
     // temporary fixed movies and series list - will be replaced with some server import
+
+    private var _binding: FragmentMainBinding? = null
+    private val binding get() = _binding!!
     val items: List<GeneralRVType> by lazy {
         listOf(
             FilmData(
@@ -101,13 +104,10 @@ class MainFragment : Fragment(R.layout.fragment_main) {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-
-        val homeFragmentRoot = view.findViewById<ViewGroup>(
-            R.id.home_fragment_root
-        )
+        _binding = FragmentMainBinding.bind(view)
 
         val scene = Scene.getSceneForLayout(
-            homeFragmentRoot,
+            binding.fragmentMainRoot,
             R.layout.merge_home_screen_content,
             requireContext()
         )
@@ -119,18 +119,20 @@ class MainFragment : Fragment(R.layout.fragment_main) {
         }
         TransitionManager.go(scene, customTransition)
 
-        val recycler = view.findViewById<RecyclerView>(R.id.recycler)
-        val searchBar = view.findViewById<SearchView>(R.id.search_view)
+        val mergedContentBinding =
+            MergeHomeScreenContentBinding.bind(binding.fragmentMainRoot)
 
         // setting up the RV adapter and action on click
         val adapter = RVAdapter { item: GeneralRVType ->
             openDetails(item)
         }
-        recycler.adapter = adapter
+
+        // a separate binder for the merged content
+        mergedContentBinding.recycler.adapter = adapter
         adapter.setItems(items)
 
         // making searchbar clickable entirely and setting the listener
-        searchBar.apply {
+        mergedContentBinding.searchView.apply {
             setOnClickListener { isIconified = false }
             setOnQueryTextListener(object : SearchView.OnQueryTextListener {
                 override fun onQueryTextSubmit(query: String?): Boolean {
@@ -152,6 +154,10 @@ class MainFragment : Fragment(R.layout.fragment_main) {
             })
         }
     }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null }
 
     // moving to the DetailsFragment carrying the data with Safe Args
     fun openDetails(item: GeneralRVType) {

@@ -8,19 +8,23 @@ import androidx.recyclerview.widget.RecyclerView
 import com.example.movieslookupmanual.R
 import com.example.movieslookupmanual.adapters.RVAdapter
 import com.example.movieslookupmanual.data.GeneralRVType
+import com.example.movieslookupmanual.databinding.FragmentFavBinding
 
 class FavFragment : Fragment(R.layout.fragment_fav) {
 
     private lateinit var myAdapter: RVAdapter
+    private var _binding: FragmentFavBinding? = null
+    private val binding get() = _binding!!
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        _binding = FragmentFavBinding.bind(view)
+
         // preparing an empty list for the favourites
         val favList: List<GeneralRVType> = emptyList()
 
-        val favRecycler = view.findViewById<RecyclerView>(R.id.fav_recycler)
         // setting up the adapter
-        favRecycler.apply {
+        binding.favRecycler.apply {
             myAdapter =
                 RVAdapter { item: GeneralRVType ->
                     findNavController().navigate(FavFragmentDirections.actionFavToDetails(item))
@@ -30,5 +34,7 @@ class FavFragment : Fragment(R.layout.fragment_fav) {
         //Кладем нашу БД в RV
         myAdapter.setItems(favList)
     }
-
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null }
 }

@@ -8,14 +8,17 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.navigation.fragment.NavHostFragment
-import com.google.android.material.appbar.MaterialToolbar
-import com.google.android.material.bottomnavigation.BottomNavigationView
+import com.example.movieslookupmanual.databinding.ActivityMainBinding
 
 class MainActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityMainBinding
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        setContentView(R.layout.activity_main)
+        binding = ActivityMainBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
         // preparing the navigation controller for toolbars
         val navHostFragment = supportFragmentManager
@@ -24,13 +27,12 @@ class MainActivity : AppCompatActivity() {
 
 
         // toolbar toast - navigation
-        val regularToolbar = findViewById<MaterialToolbar>(R.id.top_toolbar)
-        regularToolbar.setNavigationOnClickListener {
+        binding.topToolbar.setNavigationOnClickListener {
             Toast.makeText(this, R.string.navigation_toast, Toast.LENGTH_SHORT).show()
         }
 
         // toolbar items toasts
-        regularToolbar.setOnMenuItemClickListener {
+        binding.topToolbar.setOnMenuItemClickListener {
             when (it.itemId) {
                 R.id.menu_menu -> {
                     Toast.makeText(this, R.string.menu_toast, Toast.LENGTH_SHORT).show()
@@ -47,8 +49,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         // bottom navigation bar toasts
-        val bottomToolbar = findViewById<BottomNavigationView>(R.id.bottom_toolbar)
-        bottomToolbar.setOnItemSelectedListener {
+        binding.bottomToolbar.setOnItemSelectedListener {
             when (it.itemId) {
                 R.id.menu_selections -> {
                     Toast.makeText(this, R.string.selections_toast, Toast.LENGTH_SHORT).show()

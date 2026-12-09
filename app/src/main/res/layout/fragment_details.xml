@@ -32,6 +32,7 @@
                 android:background="?attr/colorAccent"
                 android:fitsSystemWindows="true"
                 android:scaleType="centerCrop"
+                android:transitionName="shared_image"
                 android:src="@drawable/ic_launcher_foreground"
                 app:layout_collapseMode="parallax" />
 

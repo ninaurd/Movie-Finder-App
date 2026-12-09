@@ -5,47 +5,40 @@ import android.os.Bundle
 import android.view.View
 import android.view.animation.AnimationUtils
 import android.widget.ImageView
-import android.widget.TextView
 import android.widget.Toast
-import androidx.appcompat.widget.AppCompatImageView
-import androidx.appcompat.widget.Toolbar
 import androidx.core.content.ContextCompat
 import androidx.core.net.toUri
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.navArgs
 import com.bumptech.glide.Glide
 import com.example.movieslookupmanual.R
-import com.google.android.material.appbar.CollapsingToolbarLayout
-import com.google.android.material.floatingactionbutton.FloatingActionButton
+import com.example.movieslookupmanual.databinding.FragmentDetailsBinding
 import com.google.android.material.snackbar.Snackbar
 
 class DetailsFragment : Fragment(R.layout.fragment_details) {
+    private var _binding: FragmentDetailsBinding? = null
+    private val binding get() = _binding!!
 
     private val args: DetailsFragmentArgs by navArgs()
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        _binding = FragmentDetailsBinding.bind(view)
 
         // getting the parcelized object from Safe Args
         val item = args.item
 
-        // finding the elements in the layout
-        val descView = view.findViewById<TextView>(R.id.details_description)
-        val detailsTopBar = view.findViewById<Toolbar>(R.id.details_toolbar)
-        val posterView = view.findViewById<AppCompatImageView>(R.id.details_poster)
-
         // displaying data in the Views
-        descView.text = item.desc
-        detailsTopBar.title = item.title
+        binding.detailsDescription.text = item.desc
+        binding.detailsToolbar.title = item.title
         // setting the image to the View with Glide
-        Glide.with(posterView)
+        Glide.with(binding.detailsPoster)
             .load(item.poster)
             .centerCrop()
-            .into(posterView)
+            .into(binding.detailsPoster)
 
         // setting FAB icon and on click reaction
-        val fabFav = view.findViewById<FloatingActionButton>(R.id.details_fab_favorites)
-        fabFav.apply {
+        binding.detailsFabFavorites.apply {
             setImageResource(
                 if (item.isFav) R.drawable.ic_heart_full else R.drawable.ic_heart_empty
             )
@@ -54,12 +47,12 @@ class DetailsFragment : Fragment(R.layout.fragment_details) {
                     setImageResource(R.drawable.ic_heart_full)
                     item.isFav = true
                     setSnackBar(
-                        detailsTopBar,
+                        binding.detailsToolbar,
                         getString(R.string.added_to_fav)
                     )
                     {
                         item.isFav = false
-                        fabFav.setImageResource(R.drawable.ic_heart_empty)
+                        binding.detailsFabFavorites.setImageResource(R.drawable.ic_heart_empty)
                         Toast.makeText(
                             requireContext(),
                             R.string.removed_from_fav,
@@ -74,8 +67,7 @@ class DetailsFragment : Fragment(R.layout.fragment_details) {
         }
 
         // setting toolbar's title color in expanded and collapsed states
-        val collapsingToolbar = view.findViewById<CollapsingToolbarLayout>(R.id.toolbar_layout)
-        collapsingToolbar.apply {
+        binding.toolbarLayout.apply {
             setExpandedTitleColor(
                 ContextCompat.getColor(
                     requireContext(),
@@ -91,8 +83,7 @@ class DetailsFragment : Fragment(R.layout.fragment_details) {
         }
 
         // setting up share FAB with a text
-        val fabShare = view.findViewById<FloatingActionButton>(R.id.details_fab_share)
-        fabShare.setOnClickListener {
+        binding.detailsFabShare.setOnClickListener {
             val intent = Intent(Intent.ACTION_SEND).apply {
                 putExtra(
                     Intent.EXTRA_TEXT,
@@ -105,21 +96,21 @@ class DetailsFragment : Fragment(R.layout.fragment_details) {
 
 
         // on click snackbars created via my custom method setSnackBar
-        detailsTopBar.setOnMenuItemClickListener {
+        binding.detailsToolbar.setOnMenuItemClickListener {
             when (it.itemId) {
                 R.id.details_favourites -> setSnackBar(
-                    detailsTopBar,
+                    binding.detailsToolbar,
                     getString(R.string.added_to_fav)
                 )
                     .show()
 
                 R.id.details_for_later -> setSnackBar(
-                    detailsTopBar,
+                    binding.detailsToolbar,
                     getString(R.string.saved_for_later)
                 ).show()
 
                 R.id.details_selections -> setSnackBar(
-                    detailsTopBar,
+                    binding.detailsToolbar,
                     getString(R.string.saved_for_later)
                 ).show()
             }
@@ -127,18 +118,20 @@ class DetailsFragment : Fragment(R.layout.fragment_details) {
         }
 
         // on create little animation for the box
-        val giftBox = view.findViewById<ImageView>(R.id.gift_box)
         val giftBoxAnimation =
             AnimationUtils.loadAnimation(requireContext(), R.anim.gift_box_popping)
-        giftBox.startAnimation(giftBoxAnimation)
+        binding.bottomSheetDetails.giftBox.startAnimation(giftBoxAnimation)
 
         // on click bottom sheet with a link to Google Play
-        val bottomImage = view.findViewById<ImageView>(R.id.rate_us_img)
-        bottomImage.setOnClickListener {
+        binding.bottomSheetDetails.rateUsImg.setOnClickListener {
             val intent = Intent(Intent.ACTION_VIEW, getString(R.string.link_to_google_play).toUri())
             startActivity(intent)
         }
     }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null }
 
     /* temporary method that prepares the snackbar and sets a default 'Cancel' toast - most probably
     will have to change this when actual actions on click will be implemented */
