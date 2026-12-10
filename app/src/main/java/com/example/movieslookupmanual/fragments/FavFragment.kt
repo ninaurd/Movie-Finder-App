@@ -2,9 +2,9 @@ package com.example.movieslookupmanual.fragments
 
 import android.os.Bundle
 import android.view.View
+import android.widget.ImageView
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
-import androidx.recyclerview.widget.RecyclerView
 import com.example.movieslookupmanual.R
 import com.example.movieslookupmanual.adapters.RVAdapter
 import com.example.movieslookupmanual.data.GeneralRVType
@@ -26,7 +26,7 @@ class FavFragment : Fragment(R.layout.fragment_fav) {
         // setting up the adapter
         binding.favRecycler.apply {
             myAdapter =
-                RVAdapter { item: GeneralRVType ->
+                RVAdapter { item: GeneralRVType, image: ImageView ->
                     findNavController().navigate(FavFragmentDirections.actionFavToDetails(item))
                 }
             adapter = myAdapter

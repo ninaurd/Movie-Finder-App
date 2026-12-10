@@ -4,13 +4,16 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.view.animation.AnimationUtils
-import android.widget.ImageView
 import android.widget.Toast
 import androidx.core.content.ContextCompat
 import androidx.core.net.toUri
+import androidx.core.view.doOnPreDraw
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.navArgs
-import com.bumptech.glide.Glide
+import androidx.transition.ChangeBounds
+import androidx.transition.ChangeImageTransform
+import androidx.transition.ChangeTransform
+import androidx.transition.TransitionSet
 import com.example.movieslookupmanual.R
 import com.example.movieslookupmanual.databinding.FragmentDetailsBinding
 import com.google.android.material.snackbar.Snackbar
@@ -21,8 +24,19 @@ class DetailsFragment : Fragment(R.layout.fragment_details) {
 
     private val args: DetailsFragmentArgs by navArgs()
 
+    init {
+        sharedElementEnterTransition = TransitionSet().apply {
+            addTransition(ChangeBounds())
+            addTransition(ChangeTransform())
+            addTransition(ChangeImageTransform())
+            ordering = TransitionSet.ORDERING_TOGETHER
+            duration = 500L
+        }
+    }
+
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        postponeEnterTransition()
         _binding = FragmentDetailsBinding.bind(view)
 
         // getting the parcelized object from Safe Args
@@ -32,10 +46,11 @@ class DetailsFragment : Fragment(R.layout.fragment_details) {
         binding.detailsDescription.text = item.desc
         binding.detailsToolbar.title = item.title
         // setting the image to the View with Glide
-        Glide.with(binding.detailsPoster)
-            .load(item.poster)
-            .centerCrop()
-            .into(binding.detailsPoster)
+//        Glide.with(binding.detailsPoster)
+//            .load(item.poster)
+//            .centerCrop()
+//            .into(binding.detailsPoster)
+        binding.detailsPoster.setImageResource(item.poster)
 
         // setting FAB icon and on click reaction
         binding.detailsFabFavorites.apply {
@@ -126,6 +141,10 @@ class DetailsFragment : Fragment(R.layout.fragment_details) {
         binding.bottomSheetDetails.rateUsImg.setOnClickListener {
             val intent = Intent(Intent.ACTION_VIEW, getString(R.string.link_to_google_play).toUri())
             startActivity(intent)
+        }
+
+        view.doOnPreDraw {
+            startPostponedEnterTransition()
         }
     }
 

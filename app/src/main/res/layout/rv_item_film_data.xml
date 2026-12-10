@@ -24,7 +24,6 @@
             android:scaleType="centerCrop"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            android:transitionName="shared_image"
             tools:src="@drawable/movie_ic_closer_2004" />
     </androidx.cardview.widget.CardView>
 

@@ -3,8 +3,10 @@ package com.example.movieslookupmanual.fragments
 import android.os.Bundle
 import android.view.Gravity
 import android.view.View
+import android.widget.ImageView
 import androidx.appcompat.widget.SearchView
 import androidx.fragment.app.Fragment
+import androidx.navigation.fragment.FragmentNavigatorExtras
 import androidx.navigation.fragment.findNavController
 import androidx.transition.Scene
 import androidx.transition.Slide
@@ -123,8 +125,8 @@ class MainFragment : Fragment(R.layout.fragment_main) {
             MergeHomeScreenContentBinding.bind(binding.fragmentMainRoot)
 
         // setting up the RV adapter and action on click
-        val adapter = RVAdapter { item: GeneralRVType ->
-            openDetails(item)
+        val adapter = RVAdapter { item: GeneralRVType, image: ImageView ->
+            openDetails(item, image)
         }
 
         // a separate binder for the merged content
@@ -160,7 +162,11 @@ class MainFragment : Fragment(R.layout.fragment_main) {
         _binding = null }
 
     // moving to the DetailsFragment carrying the data with Safe Args
-    fun openDetails(item: GeneralRVType) {
-        findNavController().navigate(MainFragmentDirections.actionMainToDetails(item))
+    fun openDetails(item: GeneralRVType, image: ImageView) {
+//        findNavController().navigate(MainFragmentDirections.actionMainToDetails(item))
+        val extras = FragmentNavigatorExtras(
+            image to "poster_shared"
+        )
+        findNavController().navigate(MainFragmentDirections.actionMainToDetails(item), extras)
     }
 }

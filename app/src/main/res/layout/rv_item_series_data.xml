@@ -15,7 +15,6 @@
         android:layout_height="wrap_content"
         app:cardCornerRadius="12dp"
         app:layout_constraintStart_toStartOf="parent"
-        android:transitionName="shared_image"
         app:layout_constraintTop_toTopOf="parent">
 
         <ImageView
