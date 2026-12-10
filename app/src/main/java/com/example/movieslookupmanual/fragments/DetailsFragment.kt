@@ -13,7 +13,9 @@ import androidx.navigation.fragment.navArgs
 import androidx.transition.ChangeBounds
 import androidx.transition.ChangeImageTransform
 import androidx.transition.ChangeTransform
+import androidx.transition.Fade
 import androidx.transition.TransitionSet
+import com.bumptech.glide.Glide
 import com.example.movieslookupmanual.R
 import com.example.movieslookupmanual.databinding.FragmentDetailsBinding
 import com.google.android.material.snackbar.Snackbar
@@ -24,6 +26,7 @@ class DetailsFragment : Fragment(R.layout.fragment_details) {
 
     private val args: DetailsFragmentArgs by navArgs()
 
+    // shared element transition and other contents appearance animation with delay
     init {
         sharedElementEnterTransition = TransitionSet().apply {
             addTransition(ChangeBounds())
@@ -32,11 +35,14 @@ class DetailsFragment : Fragment(R.layout.fragment_details) {
             ordering = TransitionSet.ORDERING_TOGETHER
             duration = 500L
         }
+        enterTransition = Fade(Fade.IN).apply {
+            startDelay = 500L
+            duration = 300L
+        }
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        postponeEnterTransition()
         _binding = FragmentDetailsBinding.bind(view)
 
         // getting the parcelized object from Safe Args
@@ -46,11 +52,10 @@ class DetailsFragment : Fragment(R.layout.fragment_details) {
         binding.detailsDescription.text = item.desc
         binding.detailsToolbar.title = item.title
         // setting the image to the View with Glide
-//        Glide.with(binding.detailsPoster)
-//            .load(item.poster)
-//            .centerCrop()
-//            .into(binding.detailsPoster)
-        binding.detailsPoster.setImageResource(item.poster)
+        Glide.with(binding.detailsPoster)
+            .load(item.poster)
+            .centerCrop()
+            .into(binding.detailsPoster)
 
         // setting FAB icon and on click reaction
         binding.detailsFabFavorites.apply {
@@ -141,10 +146,6 @@ class DetailsFragment : Fragment(R.layout.fragment_details) {
         binding.bottomSheetDetails.rateUsImg.setOnClickListener {
             val intent = Intent(Intent.ACTION_VIEW, getString(R.string.link_to_google_play).toUri())
             startActivity(intent)
-        }
-
-        view.doOnPreDraw {
-            startPostponedEnterTransition()
         }
     }
 

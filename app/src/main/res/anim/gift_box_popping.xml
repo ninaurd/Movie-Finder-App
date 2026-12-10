@@ -6,7 +6,7 @@
         android:fromYScale="0"
         android:pivotX="50%"
         android:pivotY="50%"
-        android:startOffset="1000"
+        android:startOffset="500"
         android:toXScale="1"
         android:toYScale="1" />
 </set>

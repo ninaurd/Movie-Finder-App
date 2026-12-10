@@ -5,9 +5,11 @@ import android.view.Gravity
 import android.view.View
 import android.widget.ImageView
 import androidx.appcompat.widget.SearchView
+import androidx.core.view.doOnPreDraw
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.FragmentNavigatorExtras
 import androidx.navigation.fragment.findNavController
+import androidx.transition.Fade
 import androidx.transition.Scene
 import androidx.transition.Slide
 import androidx.transition.TransitionManager
@@ -22,10 +24,12 @@ import com.example.movieslookupmanual.databinding.MergeHomeScreenContentBinding
 import java.util.Locale
 
 class MainFragment : Fragment(R.layout.fragment_main) {
-    // temporary fixed movies and series list - will be replaced with some server import
 
+    private var isFirstAppearance = true
     private var _binding: FragmentMainBinding? = null
     private val binding get() = _binding!!
+
+    // temporary fixed movies and series list - will be replaced with some server import
     val items: List<GeneralRVType> by lazy {
         listOf(
             FilmData(
@@ -106,6 +110,8 @@ class MainFragment : Fragment(R.layout.fragment_main) {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        // pausing enter transition
+        postponeEnterTransition()
         _binding = FragmentMainBinding.bind(view)
 
         val scene = Scene.getSceneForLayout(
@@ -115,11 +121,17 @@ class MainFragment : Fragment(R.layout.fragment_main) {
         )
 
         val customTransition = TransitionSet().apply {
-            duration = 500
+            duration = 800
             addTransition(Slide(Gravity.BOTTOM).addTarget(R.id.recycler))
             addTransition(Slide(Gravity.TOP).addTarget(R.id.search_view))
         }
-        TransitionManager.go(scene, customTransition)
+
+        if (isFirstAppearance) {
+            TransitionManager.go(scene, customTransition)
+            isFirstAppearance = false
+        } else {
+            scene.enter()
+        }
 
         val mergedContentBinding =
             MergeHomeScreenContentBinding.bind(binding.fragmentMainRoot)
@@ -155,15 +167,20 @@ class MainFragment : Fragment(R.layout.fragment_main) {
                 }
             })
         }
+        // starting postponed reenter animation when all the elements on the screen are ready
+        mergedContentBinding.recycler.doOnPreDraw {
+            startPostponedEnterTransition()
+        }
     }
 
+    // removing binding when done
     override fun onDestroyView() {
         super.onDestroyView()
-        _binding = null }
+        _binding = null
+    }
 
     // moving to the DetailsFragment carrying the data with Safe Args
     fun openDetails(item: GeneralRVType, image: ImageView) {
-//        findNavController().navigate(MainFragmentDirections.actionMainToDetails(item))
         val extras = FragmentNavigatorExtras(
             image to "poster_shared"
         )
