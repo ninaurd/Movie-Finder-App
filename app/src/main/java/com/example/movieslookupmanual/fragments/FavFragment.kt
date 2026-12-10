@@ -34,7 +34,9 @@ class FavFragment : Fragment(R.layout.fragment_fav) {
         //Кладем нашу БД в RV
         myAdapter.setItems(favList)
     }
+
     override fun onDestroyView() {
         super.onDestroyView()
-        _binding = null }
+        _binding = null
+    }
 }

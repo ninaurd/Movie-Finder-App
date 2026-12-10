@@ -7,7 +7,6 @@ import android.view.animation.AnimationUtils
 import android.widget.Toast
 import androidx.core.content.ContextCompat
 import androidx.core.net.toUri
-import androidx.core.view.doOnPreDraw
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.navArgs
 import androidx.transition.ChangeBounds
@@ -151,7 +150,8 @@ class DetailsFragment : Fragment(R.layout.fragment_details) {
 
     override fun onDestroyView() {
         super.onDestroyView()
-        _binding = null }
+        _binding = null
+    }
 
     /* temporary method that prepares the snackbar and sets a default 'Cancel' toast - most probably
     will have to change this when actual actions on click will be implemented */

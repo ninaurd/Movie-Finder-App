@@ -9,7 +9,6 @@ import androidx.core.view.doOnPreDraw
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.FragmentNavigatorExtras
 import androidx.navigation.fragment.findNavController
-import androidx.transition.Fade
 import androidx.transition.Scene
 import androidx.transition.Slide
 import androidx.transition.TransitionManager

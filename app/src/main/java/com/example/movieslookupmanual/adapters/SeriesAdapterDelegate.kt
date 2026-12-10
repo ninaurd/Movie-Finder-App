@@ -1,6 +1,5 @@
 package com.example.movieslookupmanual.adapters
 
-import android.media.Image
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import android.widget.ImageView
