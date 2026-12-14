@@ -166,5 +166,6 @@
     <string name="yes">Si</string>
     <string name="no">No</string>
     <string name="really_exit">Vuoi uscire davvero?</string>
+    <string name="removed_from_fav">Rimosso dai preferiti</string>
 
 </resources>

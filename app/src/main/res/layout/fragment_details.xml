@@ -4,12 +4,13 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".DetailsFragment">
+    tools:context="fragments.DetailsFragment">
 
     <com.google.android.material.appbar.AppBarLayout
         android:id="@+id/app_bar"
         android:layout_width="match_parent"
         android:layout_height="200dp"
+        android:background="@android:color/transparent"
         android:fitsSystemWindows="false"
         android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar">
 
@@ -21,6 +22,7 @@
             android:minHeight="60dp"
             app:collapsedTitleTextAppearance="@style/TopTitleStyle"
             app:contentScrim="?attr/colorPrimary"
+            app:expandedTitleGravity="center|bottom"
             app:expandedTitleTextAppearance="@style/TopTitleStyleBigger"
             app:layout_scrollFlags="scroll|exitUntilCollapsed"
             app:toolbarId="@+id/toolbar">
@@ -30,9 +32,10 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:background="?attr/colorAccent"
-                android:fitsSystemWindows="true"
+
                 android:scaleType="centerCrop"
                 android:src="@drawable/ic_launcher_foreground"
+                android:transitionName="poster_shared"
                 app:layout_collapseMode="parallax" />
 
 

@@ -1,55 +1,63 @@
-package com.example.movieslookupmanual
+package com.example.movieslookupmanual.fragments
 
 import android.content.Intent
 import android.os.Bundle
-import android.view.LayoutInflater
 import android.view.View
-import android.view.ViewGroup
 import android.view.animation.AnimationUtils
-import android.widget.ImageView
-import android.widget.TextView
 import android.widget.Toast
-import androidx.appcompat.widget.AppCompatImageView
-import androidx.appcompat.widget.Toolbar
 import androidx.core.content.ContextCompat
 import androidx.core.net.toUri
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.navArgs
-import com.google.android.material.appbar.CollapsingToolbarLayout
-import com.google.android.material.floatingactionbutton.FloatingActionButton
+import androidx.transition.ChangeBounds
+import androidx.transition.ChangeImageTransform
+import androidx.transition.ChangeTransform
+import androidx.transition.Fade
+import androidx.transition.TransitionSet
+import com.bumptech.glide.Glide
+import com.example.movieslookupmanual.R
+import com.example.movieslookupmanual.databinding.FragmentDetailsBinding
 import com.google.android.material.snackbar.Snackbar
 
-class DetailsFragment : Fragment() {
+class DetailsFragment : Fragment(R.layout.fragment_details) {
+    private var _binding: FragmentDetailsBinding? = null
+    private val binding get() = _binding!!
 
     private val args: DetailsFragmentArgs by navArgs()
 
-    override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View {
-        // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_details, container, false)
+    // shared element transition and other contents appearance animation with delay
+    init {
+        sharedElementEnterTransition = TransitionSet().apply {
+            addTransition(ChangeBounds())
+            addTransition(ChangeTransform())
+            addTransition(ChangeImageTransform())
+            ordering = TransitionSet.ORDERING_TOGETHER
+            duration = 500L
+        }
+        enterTransition = Fade(Fade.IN).apply {
+            startDelay = 500L
+            duration = 300L
+        }
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        _binding = FragmentDetailsBinding.bind(view)
 
         // getting the parcelized object from Safe Args
         val item = args.item
 
-        // finding the elements in the layout
-        val descView = view.findViewById<TextView>(R.id.details_description)
-        val detailsTopBar = view.findViewById<Toolbar>(R.id.details_toolbar)
-        val posterView = view.findViewById<AppCompatImageView>(R.id.details_poster)
-
         // displaying data in the Views
-        descView.text = item.desc
-        detailsTopBar.title = item.title
-        posterView.setImageResource(item.poster)
+        binding.detailsDescription.text = item.desc
+        binding.detailsToolbar.title = item.title
+        // setting the image to the View with Glide
+        Glide.with(binding.detailsPoster)
+            .load(item.poster)
+            .centerCrop()
+            .into(binding.detailsPoster)
 
         // setting FAB icon and on click reaction
-        val fabFav = view.findViewById<FloatingActionButton>(R.id.details_fab_favorites)
-        fabFav.apply {
+        binding.detailsFabFavorites.apply {
             setImageResource(
                 if (item.isFav) R.drawable.ic_heart_full else R.drawable.ic_heart_empty
             )
@@ -57,6 +65,19 @@ class DetailsFragment : Fragment() {
                 if (!item.isFav) {
                     setImageResource(R.drawable.ic_heart_full)
                     item.isFav = true
+                    setSnackBar(
+                        binding.detailsToolbar,
+                        getString(R.string.added_to_fav)
+                    )
+                    {
+                        item.isFav = false
+                        binding.detailsFabFavorites.setImageResource(R.drawable.ic_heart_empty)
+                        Toast.makeText(
+                            requireContext(),
+                            R.string.removed_from_fav,
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }.show()
                 } else {
                     setImageResource(R.drawable.ic_heart_empty)
                     item.isFav = false
@@ -65,8 +86,7 @@ class DetailsFragment : Fragment() {
         }
 
         // setting toolbar's title color in expanded and collapsed states
-        val collapsingToolbar = view.findViewById<CollapsingToolbarLayout>(R.id.toolbar_layout)
-        collapsingToolbar.apply {
+        binding.toolbarLayout.apply {
             setExpandedTitleColor(
                 ContextCompat.getColor(
                     requireContext(),
@@ -82,8 +102,7 @@ class DetailsFragment : Fragment() {
         }
 
         // setting up share FAB with a text
-        val fabShare = view.findViewById<FloatingActionButton>(R.id.details_fab_share)
-        fabShare.setOnClickListener {
+        binding.detailsFabShare.setOnClickListener {
             val intent = Intent(Intent.ACTION_SEND).apply {
                 putExtra(
                     Intent.EXTRA_TEXT,
@@ -96,20 +115,21 @@ class DetailsFragment : Fragment() {
 
 
         // on click snackbars created via my custom method setSnackBar
-        detailsTopBar.setOnMenuItemClickListener {
+        binding.detailsToolbar.setOnMenuItemClickListener {
             when (it.itemId) {
                 R.id.details_favourites -> setSnackBar(
-                    detailsTopBar,
+                    binding.detailsToolbar,
                     getString(R.string.added_to_fav)
-                ).show()
+                )
+                    .show()
 
                 R.id.details_for_later -> setSnackBar(
-                    detailsTopBar,
+                    binding.detailsToolbar,
                     getString(R.string.saved_for_later)
                 ).show()
 
                 R.id.details_selections -> setSnackBar(
-                    detailsTopBar,
+                    binding.detailsToolbar,
                     getString(R.string.saved_for_later)
                 ).show()
             }
@@ -117,29 +137,38 @@ class DetailsFragment : Fragment() {
         }
 
         // on create little animation for the box
-        val giftBox = view.findViewById<ImageView>(R.id.gift_box)
         val giftBoxAnimation =
             AnimationUtils.loadAnimation(requireContext(), R.anim.gift_box_popping)
-        giftBox.startAnimation(giftBoxAnimation)
+        binding.bottomSheetDetails.giftBox.startAnimation(giftBoxAnimation)
 
         // on click bottom sheet with a link to Google Play
-        val bottomImage = view.findViewById<ImageView>(R.id.rate_us_img)
-        bottomImage.setOnClickListener {
+        binding.bottomSheetDetails.rateUsImg.setOnClickListener {
             val intent = Intent(Intent.ACTION_VIEW, getString(R.string.link_to_google_play).toUri())
             startActivity(intent)
         }
     }
 
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
+    }
+
     /* temporary method that prepares the snackbar and sets a default 'Cancel' toast - most probably
     will have to change this when actual actions on click will be implemented */
-    private fun setSnackBar(parent: View, message: String): Snackbar {
+    private fun setSnackBar(
+        parent: View, message: String, onUndo: () -> Unit = {
+            Toast.makeText(
+                requireContext(),
+                R.string.undone,
+                Toast.LENGTH_SHORT
+            ).show()
+        }
+    ): Snackbar {
         val snackbar = Snackbar.make(parent, message, Snackbar.LENGTH_SHORT)
         snackbar.apply {
             // default toast on click
             setAction(R.string.undo) {
-                Toast.makeText(
-                    requireContext(), R.string.undone, Toast.LENGTH_SHORT
-                ).show()
+                onUndo()
             }
             // white button color
             setActionTextColor(

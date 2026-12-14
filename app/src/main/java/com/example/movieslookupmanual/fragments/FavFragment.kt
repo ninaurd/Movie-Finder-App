@@ -1,37 +1,32 @@
-package com.example.movieslookupmanual
+package com.example.movieslookupmanual.fragments
 
 import android.os.Bundle
-import android.view.LayoutInflater
 import android.view.View
-import android.view.ViewGroup
+import android.widget.ImageView
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
-import androidx.recyclerview.widget.RecyclerView
+import com.example.movieslookupmanual.R
 import com.example.movieslookupmanual.adapters.RVAdapter
 import com.example.movieslookupmanual.data.GeneralRVType
+import com.example.movieslookupmanual.databinding.FragmentFavBinding
 
-class FavFragment : Fragment() {
+class FavFragment : Fragment(R.layout.fragment_fav) {
 
     private lateinit var myAdapter: RVAdapter
-
-    override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View? {
-        // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_fav, container, false)
-    }
+    private var _binding: FragmentFavBinding? = null
+    private val binding get() = _binding!!
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        _binding = FragmentFavBinding.bind(view)
+
         // preparing an empty list for the favourites
         val favList: List<GeneralRVType> = emptyList()
 
-        val favRecycler = view.findViewById<RecyclerView>(R.id.fav_recycler)
         // setting up the adapter
-        favRecycler.apply {
+        binding.favRecycler.apply {
             myAdapter =
-                RVAdapter { item: GeneralRVType ->
+                RVAdapter { item: GeneralRVType, image: ImageView ->
                     findNavController().navigate(FavFragmentDirections.actionFavToDetails(item))
                 }
             adapter = myAdapter
@@ -40,5 +35,8 @@ class FavFragment : Fragment() {
         myAdapter.setItems(favList)
     }
 
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
+    }
 }
-

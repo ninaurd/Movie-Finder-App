@@ -1,20 +1,33 @@
-package com.example.movieslookupmanual
+package com.example.movieslookupmanual.fragments
 
 import android.os.Bundle
-import android.view.LayoutInflater
+import android.view.Gravity
 import android.view.View
-import android.view.ViewGroup
+import android.widget.ImageView
 import androidx.appcompat.widget.SearchView
+import androidx.core.view.doOnPreDraw
 import androidx.fragment.app.Fragment
+import androidx.navigation.fragment.FragmentNavigatorExtras
 import androidx.navigation.fragment.findNavController
-import androidx.recyclerview.widget.RecyclerView
+import androidx.transition.Scene
+import androidx.transition.Slide
+import androidx.transition.TransitionManager
+import androidx.transition.TransitionSet
+import com.example.movieslookupmanual.R
 import com.example.movieslookupmanual.adapters.RVAdapter
 import com.example.movieslookupmanual.data.FilmData
 import com.example.movieslookupmanual.data.GeneralRVType
 import com.example.movieslookupmanual.data.SeriesData
+import com.example.movieslookupmanual.databinding.FragmentMainBinding
+import com.example.movieslookupmanual.databinding.MergeHomeScreenContentBinding
 import java.util.Locale
 
-class MainFragment : Fragment() {
+class MainFragment : Fragment(R.layout.fragment_main) {
+
+    private var isFirstAppearance = true
+    private var _binding: FragmentMainBinding? = null
+    private val binding get() = _binding!!
+
     // temporary fixed movies and series list - will be replaced with some server import
     val items: List<GeneralRVType> by lazy {
         listOf(
@@ -94,28 +107,45 @@ class MainFragment : Fragment() {
         )
     }
 
-    override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View? {
-        // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_main, container, false)
-    }
-
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        val recycler = view.findViewById<RecyclerView>(R.id.recycler)
-        val searchBar = view.findViewById<SearchView>(R.id.search_view)
+        // pausing enter transition
+        postponeEnterTransition()
+        _binding = FragmentMainBinding.bind(view)
+
+        val scene = Scene.getSceneForLayout(
+            binding.fragmentMainRoot,
+            R.layout.merge_home_screen_content,
+            requireContext()
+        )
+
+        val customTransition = TransitionSet().apply {
+            duration = 800
+            addTransition(Slide(Gravity.BOTTOM).addTarget(R.id.recycler))
+            addTransition(Slide(Gravity.TOP).addTarget(R.id.search_view))
+        }
+
+        if (isFirstAppearance) {
+            TransitionManager.go(scene, customTransition)
+            isFirstAppearance = false
+        } else {
+            scene.enter()
+        }
+
+        val mergedContentBinding =
+            MergeHomeScreenContentBinding.bind(binding.fragmentMainRoot)
 
         // setting up the RV adapter and action on click
-        val adapter = RVAdapter { item: GeneralRVType ->
-            openDetails(item)
+        val adapter = RVAdapter { item: GeneralRVType, image: ImageView ->
+            openDetails(item, image)
         }
-        recycler.adapter = adapter
+
+        // a separate binder for the merged content
+        mergedContentBinding.recycler.adapter = adapter
         adapter.setItems(items)
 
         // making searchbar clickable entirely and setting the listener
-        searchBar.apply {
+        mergedContentBinding.searchView.apply {
             setOnClickListener { isIconified = false }
             setOnQueryTextListener(object : SearchView.OnQueryTextListener {
                 override fun onQueryTextSubmit(query: String?): Boolean {
@@ -136,10 +166,23 @@ class MainFragment : Fragment() {
                 }
             })
         }
+        // starting postponed reenter animation when all the elements on the screen are ready
+        mergedContentBinding.recycler.doOnPreDraw {
+            startPostponedEnterTransition()
+        }
+    }
+
+    // removing binding when done
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
     }
 
     // moving to the DetailsFragment carrying the data with Safe Args
-    fun openDetails(item: GeneralRVType) {
-        findNavController().navigate(MainFragmentDirections.actionMainToDetails(item))
+    fun openDetails(item: GeneralRVType, image: ImageView) {
+        val extras = FragmentNavigatorExtras(
+            image to "poster_shared"
+        )
+        findNavController().navigate(MainFragmentDirections.actionMainToDetails(item), extras)
     }
 }

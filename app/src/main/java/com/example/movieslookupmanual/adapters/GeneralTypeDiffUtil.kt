@@ -1,4 +1,4 @@
-package com.example.movieslookupmanual
+package com.example.movieslookupmanual.adapters
 
 import androidx.recyclerview.widget.DiffUtil
 import com.example.movieslookupmanual.data.GeneralRVType
@@ -20,4 +20,3 @@ class GeneralTypeDiffUtil(
         return oldList[oldItemPos] == newList[newItemPos]
     }
 }
-
