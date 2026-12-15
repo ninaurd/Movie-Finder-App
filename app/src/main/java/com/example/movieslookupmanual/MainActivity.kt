@@ -47,11 +47,17 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        // bottom navigation bar toasts
+        // bottom bar navigation with global actions
         binding.bottomToolbar.setOnItemSelectedListener {
             when (it.itemId) {
+                R.id.menu_home -> {
+                    // popping back to maintain RV scroll position
+                    navController.popBackStack(R.id.mainFragment, false)
+                    true
+                }
+
                 R.id.menu_selections -> {
-                    Toast.makeText(this, R.string.selections_toast, Toast.LENGTH_SHORT).show()
+                    navController.navigate(R.id.action_to_selections)
                     true
                 }
 
@@ -61,7 +67,7 @@ class MainActivity : AppCompatActivity() {
                 }
 
                 R.id.menu_for_later -> {
-                    Toast.makeText(this, R.string.watch_later_toast, Toast.LENGTH_SHORT).show()
+                    navController.navigate(R.id.action_to_watch_later)
                     true
                 }
 

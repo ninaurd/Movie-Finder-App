@@ -1,30 +1,20 @@
 package com.example.movieslookupmanual.fragments
 
 import android.os.Bundle
-import android.view.Gravity
 import android.view.View
-import android.widget.ImageView
 import androidx.appcompat.widget.SearchView
-import androidx.core.view.doOnPreDraw
 import androidx.fragment.app.Fragment
-import androidx.navigation.fragment.FragmentNavigatorExtras
 import androidx.navigation.fragment.findNavController
-import androidx.transition.Scene
-import androidx.transition.Slide
-import androidx.transition.TransitionManager
-import androidx.transition.TransitionSet
 import com.example.movieslookupmanual.R
 import com.example.movieslookupmanual.adapters.RVAdapter
 import com.example.movieslookupmanual.data.FilmData
 import com.example.movieslookupmanual.data.GeneralRVType
 import com.example.movieslookupmanual.data.SeriesData
 import com.example.movieslookupmanual.databinding.FragmentMainBinding
-import com.example.movieslookupmanual.databinding.MergeHomeScreenContentBinding
+import com.example.movieslookupmanual.utils.AnimationHelper
 import java.util.Locale
 
 class MainFragment : Fragment(R.layout.fragment_main) {
-
-    private var isFirstAppearance = true
     private var _binding: FragmentMainBinding? = null
     private val binding get() = _binding!!
 
@@ -109,43 +99,19 @@ class MainFragment : Fragment(R.layout.fragment_main) {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        // pausing enter transition
-        postponeEnterTransition()
         _binding = FragmentMainBinding.bind(view)
-
-        val scene = Scene.getSceneForLayout(
-            binding.fragmentMainRoot,
-            R.layout.merge_home_screen_content,
-            requireContext()
-        )
-
-        val customTransition = TransitionSet().apply {
-            duration = 800
-            addTransition(Slide(Gravity.BOTTOM).addTarget(R.id.recycler))
-            addTransition(Slide(Gravity.TOP).addTarget(R.id.search_view))
-        }
-
-        if (isFirstAppearance) {
-            TransitionManager.go(scene, customTransition)
-            isFirstAppearance = false
-        } else {
-            scene.enter()
-        }
-
-        val mergedContentBinding =
-            MergeHomeScreenContentBinding.bind(binding.fragmentMainRoot)
+        AnimationHelper.performFragmentCircularRevealAnimation(binding.root, 1)
 
         // setting up the RV adapter and action on click
-        val adapter = RVAdapter { item: GeneralRVType, image: ImageView ->
-            openDetails(item, image)
+        val adapter = RVAdapter { item: GeneralRVType ->
+            openDetails(item)
         }
 
-        // a separate binder for the merged content
-        mergedContentBinding.recycler.adapter = adapter
+        binding.recycler.adapter = adapter
         adapter.setItems(items)
 
         // making searchbar clickable entirely and setting the listener
-        mergedContentBinding.searchView.apply {
+        binding.searchView.apply {
             setOnClickListener { isIconified = false }
             setOnQueryTextListener(object : SearchView.OnQueryTextListener {
                 override fun onQueryTextSubmit(query: String?): Boolean {
@@ -166,10 +132,6 @@ class MainFragment : Fragment(R.layout.fragment_main) {
                 }
             })
         }
-        // starting postponed reenter animation when all the elements on the screen are ready
-        mergedContentBinding.recycler.doOnPreDraw {
-            startPostponedEnterTransition()
-        }
     }
 
     // removing binding when done
@@ -178,11 +140,8 @@ class MainFragment : Fragment(R.layout.fragment_main) {
         _binding = null
     }
 
-    // moving to the DetailsFragment carrying the data with Safe Args
-    fun openDetails(item: GeneralRVType, image: ImageView) {
-        val extras = FragmentNavigatorExtras(
-            image to "poster_shared"
-        )
-        findNavController().navigate(MainFragmentDirections.actionMainToDetails(item), extras)
+    // moving to the DetailsFragment carrying the item
+    fun openDetails(item: GeneralRVType) {
+        findNavController().navigate(MainFragmentDirections.actionMainToDetails(item))
     }
 }

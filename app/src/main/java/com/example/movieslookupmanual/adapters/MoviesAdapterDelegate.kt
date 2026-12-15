@@ -2,14 +2,13 @@ package com.example.movieslookupmanual.adapters
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
-import android.widget.ImageView
 import androidx.recyclerview.widget.RecyclerView
 import com.example.movieslookupmanual.data.FilmData
 import com.example.movieslookupmanual.data.GeneralRVType
 import com.example.movieslookupmanual.databinding.RvItemFilmDataBinding
 import com.hannesdorfmann.adapterdelegates4.AbsListItemAdapterDelegate
 
-class MoviesAdapterDelegate(private val onItemClick: (FilmData, ImageView) -> Unit) :
+class MoviesAdapterDelegate(private val onItemClick: (FilmData) -> Unit) :
     AbsListItemAdapterDelegate<FilmData, GeneralRVType, MoviesAdapterDelegate.MoviesVH>() {
     override fun isForViewType(item: GeneralRVType, list: List<GeneralRVType?>, pos: Int): Boolean {
         return item is FilmData
@@ -30,9 +29,8 @@ class MoviesAdapterDelegate(private val onItemClick: (FilmData, ImageView) -> Un
             moviesTitleText.text = dataClass.title
             yearsText.text = dataClass.year.toString()
             descText.text = dataClass.desc
-            moviesIcon.transitionName = "poster_${dataClass.id}"
             root.setOnClickListener {
-                onItemClick(dataClass, moviesIcon)
+                onItemClick(dataClass)
             }
         }
     }

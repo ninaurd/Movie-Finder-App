@@ -9,6 +9,7 @@ import com.example.movieslookupmanual.R
 import com.example.movieslookupmanual.adapters.RVAdapter
 import com.example.movieslookupmanual.data.GeneralRVType
 import com.example.movieslookupmanual.databinding.FragmentFavBinding
+import com.example.movieslookupmanual.utils.AnimationHelper
 
 class FavFragment : Fragment(R.layout.fragment_fav) {
 
@@ -20,13 +21,15 @@ class FavFragment : Fragment(R.layout.fragment_fav) {
         super.onViewCreated(view, savedInstanceState)
         _binding = FragmentFavBinding.bind(view)
 
+        AnimationHelper.performFragmentCircularRevealAnimation(binding.root, 2)
+
         // preparing an empty list for the favourites
         val favList: List<GeneralRVType> = emptyList()
 
         // setting up the adapter
         binding.favRecycler.apply {
             myAdapter =
-                RVAdapter { item: GeneralRVType, image: ImageView ->
+                RVAdapter { item: GeneralRVType ->
                     findNavController().navigate(FavFragmentDirections.actionFavToDetails(item))
                 }
             adapter = myAdapter

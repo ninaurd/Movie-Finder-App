@@ -4,6 +4,7 @@
 
     <!-- ЗАГОЛОВКИ КНОПОК -->
     <string name="menu">Меню</string>
+    <string name="home">На главную</string>
     <string name="favourites">Избранное</string>
     <string name="watch_later">Смотреть позже</string>
     <string name="selections">Подборки</string>
@@ -11,6 +12,7 @@
 
     <!-- ТЕКСТ ДЛЯ ТОСТОВ КНОПОК МЕНЮ -->
     <string name="menu_toast">Переход в главное меню</string>
+    <string name="home_toast">На главную</string>
     <string name="watch_later_toast">Посмотреть список сохраненного на потом</string>
     <string name="selections_toast">Посмотреть подборки</string>
     <string name="settings_toast">Настройки приложения и поиска</string>

@@ -3,11 +3,13 @@
     <string name="app_name">Movies Lookup Manual</string>
     <string name="top_title">Ricerca dei film</string>
     <string name="menu">Menu</string>
+    <string name="home">Pagina principale</string>
     <string name="favourites">Preferiti</string>
     <string name="watch_later">Guardare più tardi</string>
     <string name="selections">Selezioni</string>
     <string name="settings">Impostazioni</string>
     <string name="menu_toast">Al menu principale</string>
+    <string name="home_toast">Torna alla Home</string>
     <string name="watch_later_toast">Vedi la lista da guardare più tardi</string>
     <string name="selections_toast">Vedi selezioni</string>
     <string name="settings_toast">Impostazioni dell\'app e della ricerca</string>

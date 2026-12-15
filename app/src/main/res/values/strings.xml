@@ -4,6 +4,7 @@
     <!-- VARIOUS TITLES AND MORE -->
     <string name="app_name">Movies Lookup Manual</string>
     <string name="menu">Menu</string>
+    <string name="home">Home</string>
     <string name="favourites">Favourites</string>
     <string name="watch_later">Watch later</string>
     <string name="selections">Selections</string>
@@ -22,6 +23,7 @@
 
     <!-- TOASTS -->
     <string name="menu_toast">To the main menu</string>
+    <string name="home_toast">Return to Home Page</string>
     <string name="watch_later_toast">Check your watch later list</string>
     <string name="selections_toast">Check our selections</string>
     <string name="settings_toast">App and search settings</string>
@@ -139,5 +141,7 @@
         to Matthew, is an actress named Alex and may hold the key to Lisa\'s disappearance, and
         discovery.</string>
     <string name="removed_from_fav">Removed from favourites</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
 
 </resources>

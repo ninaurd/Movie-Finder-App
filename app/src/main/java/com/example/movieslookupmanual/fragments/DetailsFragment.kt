@@ -25,21 +25,6 @@ class DetailsFragment : Fragment(R.layout.fragment_details) {
 
     private val args: DetailsFragmentArgs by navArgs()
 
-    // shared element transition and other contents appearance animation with delay
-    init {
-        sharedElementEnterTransition = TransitionSet().apply {
-            addTransition(ChangeBounds())
-            addTransition(ChangeTransform())
-            addTransition(ChangeImageTransform())
-            ordering = TransitionSet.ORDERING_TOGETHER
-            duration = 500L
-        }
-        enterTransition = Fade(Fade.IN).apply {
-            startDelay = 500L
-            duration = 300L
-        }
-    }
-
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         _binding = FragmentDetailsBinding.bind(view)
