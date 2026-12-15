@@ -7,7 +7,9 @@ import androidx.activity.addCallback
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.navigation.fragment.NavHostFragment
+import androidx.navigation.navOptions
 import com.example.movieslookupmanual.databinding.ActivityMainBinding
+import com.example.movieslookupmanual.utils.AnimationHelper
 
 class MainActivity : AppCompatActivity() {
 
@@ -47,32 +49,33 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        // bottom bar navigation with global actions
+        // bottom bar navigation
         binding.bottomToolbar.setOnItemSelectedListener {
-            when (it.itemId) {
-                R.id.menu_home -> {
-                    // popping back to maintain RV scroll position
-                    navController.popBackStack(R.id.mainFragment, false)
-                    true
-                }
-
-                R.id.menu_selections -> {
-                    navController.navigate(R.id.action_to_selections)
-                    true
-                }
-
-                R.id.menu_favourites -> {
-                    navController.navigate(R.id.action_to_favourites)
-                    true
-                }
-
-                R.id.menu_for_later -> {
-                    navController.navigate(R.id.action_to_watch_later)
-                    true
-                }
-
-                else -> false
+            val destinationId = when (it.itemId) {
+                R.id.menu_home -> R.id.mainFragment
+                R.id.menu_selections -> R.id.selectionsFragment
+                R.id.menu_favourites -> R.id.favFragment
+                R.id.menu_for_later -> R.id.watchLaterFragment
+                else -> return@setOnItemSelectedListener false
             }
+
+            if (navController.currentDestination?.id == destinationId) {
+                return@setOnItemSelectedListener true
+            }
+
+            AnimationHelper.shouldAnimate = true
+
+            if (destinationId == R.id.mainFragment) {
+                navController.popBackStack(destinationId, false)
+            } else {
+                navController.navigate(destinationId, null, navOptions {
+                    popUpTo(R.id.mainFragment) {
+                        inclusive = false
+                    }
+                    launchSingleTop = true
+                })
+            }
+            true
         }
 
         // exit alert dialog

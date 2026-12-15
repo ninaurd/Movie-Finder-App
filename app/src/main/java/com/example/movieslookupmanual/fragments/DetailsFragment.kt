@@ -9,7 +9,6 @@ import androidx.core.content.ContextCompat
 import androidx.core.net.toUri
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.navArgs
-import com.bumptech.glide.Glide
 import com.example.movieslookupmanual.R
 import com.example.movieslookupmanual.databinding.FragmentDetailsBinding
 import com.google.android.material.snackbar.Snackbar
@@ -31,10 +30,13 @@ class DetailsFragment : Fragment(R.layout.fragment_details) {
         binding.detailsDescription.text = item.desc
         binding.detailsToolbar.title = item.title
         // setting the image to the View with Glide
-        Glide.with(binding.detailsPoster)
-            .load(item.poster)
-            .centerCrop()
-            .into(binding.detailsPoster)
+//        Glide.with(binding.detailsPoster)
+//            .load(item.poster)
+//            .skipMemoryCache(true)
+//            .diskCacheStrategy(DiskCacheStrategy.NONE)
+//            .centerCrop()
+//            .into(binding.detailsPoster)
+        binding.detailsPoster.setImageResource(item.poster)
 
         // setting FAB icon and on click reaction
         binding.detailsFabFavorites.apply {

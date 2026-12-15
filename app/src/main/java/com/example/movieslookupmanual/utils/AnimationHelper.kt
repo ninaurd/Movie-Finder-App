@@ -9,11 +9,17 @@ import kotlin.math.roundToInt
 
 object AnimationHelper {
     private const val MENU_ITEMS = 4
+    var shouldAnimate = false
 
     fun performFragmentCircularRevealAnimation(
         rootView: View,
         position: Int
     ) {
+        if (!shouldAnimate) {
+            rootView.visibility = View.VISIBLE
+            return
+        }
+        shouldAnimate = false
         // instead of a separate Thread and an endless while
         rootView.doOnPreDraw {
             val itemWidth = rootView.width.toFloat() / MENU_ITEMS
