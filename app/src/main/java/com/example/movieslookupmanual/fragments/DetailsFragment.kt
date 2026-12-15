@@ -9,11 +9,6 @@ import androidx.core.content.ContextCompat
 import androidx.core.net.toUri
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.navArgs
-import androidx.transition.ChangeBounds
-import androidx.transition.ChangeImageTransform
-import androidx.transition.ChangeTransform
-import androidx.transition.Fade
-import androidx.transition.TransitionSet
 import com.bumptech.glide.Glide
 import com.example.movieslookupmanual.R
 import com.example.movieslookupmanual.databinding.FragmentDetailsBinding
