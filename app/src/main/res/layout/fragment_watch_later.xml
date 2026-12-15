@@ -7,6 +7,6 @@
     android:visibility="invisible"
     tools:visibility="visible"
     android:background="@drawable/bg_watch_later_fragment"
-    tools:context=".WatchLaterFragment">
+    tools:context="fragments.WatchLaterFragment">
 
 </FrameLayout>
