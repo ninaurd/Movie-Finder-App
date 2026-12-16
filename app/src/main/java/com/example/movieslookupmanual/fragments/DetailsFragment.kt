@@ -9,12 +9,6 @@ import androidx.core.content.ContextCompat
 import androidx.core.net.toUri
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.navArgs
-import androidx.transition.ChangeBounds
-import androidx.transition.ChangeImageTransform
-import androidx.transition.ChangeTransform
-import androidx.transition.Fade
-import androidx.transition.TransitionSet
-import com.bumptech.glide.Glide
 import com.example.movieslookupmanual.R
 import com.example.movieslookupmanual.databinding.FragmentDetailsBinding
 import com.google.android.material.snackbar.Snackbar
@@ -24,21 +18,6 @@ class DetailsFragment : Fragment(R.layout.fragment_details) {
     private val binding get() = _binding!!
 
     private val args: DetailsFragmentArgs by navArgs()
-
-    // shared element transition and other contents appearance animation with delay
-    init {
-        sharedElementEnterTransition = TransitionSet().apply {
-            addTransition(ChangeBounds())
-            addTransition(ChangeTransform())
-            addTransition(ChangeImageTransform())
-            ordering = TransitionSet.ORDERING_TOGETHER
-            duration = 500L
-        }
-        enterTransition = Fade(Fade.IN).apply {
-            startDelay = 500L
-            duration = 300L
-        }
-    }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -50,11 +29,14 @@ class DetailsFragment : Fragment(R.layout.fragment_details) {
         // displaying data in the Views
         binding.detailsDescription.text = item.desc
         binding.detailsToolbar.title = item.title
-        // setting the image to the View with Glide
-        Glide.with(binding.detailsPoster)
-            .load(item.poster)
-            .centerCrop()
-            .into(binding.detailsPoster)
+        // setting the image to the View with Glide - temporarily disabled due to cash bugs
+//        Glide.with(binding.detailsPoster)
+//            .load(item.poster)
+//            .skipMemoryCache(true)
+//            .diskCacheStrategy(DiskCacheStrategy.NONE)
+//            .centerCrop()
+//            .into(binding.detailsPoster)
+        binding.detailsPoster.setImageResource(item.poster)
 
         // setting FAB icon and on click reaction
         binding.detailsFabFavorites.apply {
@@ -66,16 +48,12 @@ class DetailsFragment : Fragment(R.layout.fragment_details) {
                     setImageResource(R.drawable.ic_heart_full)
                     item.isFav = true
                     setSnackBar(
-                        binding.detailsToolbar,
-                        getString(R.string.added_to_fav)
-                    )
-                    {
+                        binding.detailsToolbar, getString(R.string.added_to_fav)
+                    ) {
                         item.isFav = false
                         binding.detailsFabFavorites.setImageResource(R.drawable.ic_heart_empty)
                         Toast.makeText(
-                            requireContext(),
-                            R.string.removed_from_fav,
-                            Toast.LENGTH_SHORT
+                            requireContext(), R.string.removed_from_fav, Toast.LENGTH_SHORT
                         ).show()
                     }.show()
                 } else {
@@ -89,14 +67,12 @@ class DetailsFragment : Fragment(R.layout.fragment_details) {
         binding.toolbarLayout.apply {
             setExpandedTitleColor(
                 ContextCompat.getColor(
-                    requireContext(),
-                    R.color.white_day_night
+                    requireContext(), R.color.white_day_night
                 )
             )
             setCollapsedTitleTextColor(
                 ContextCompat.getColor(
-                    requireContext(),
-                    R.color.white_day_night
+                    requireContext(), R.color.white_day_night
                 )
             )
         }
@@ -105,8 +81,7 @@ class DetailsFragment : Fragment(R.layout.fragment_details) {
         binding.detailsFabShare.setOnClickListener {
             val intent = Intent(Intent.ACTION_SEND).apply {
                 putExtra(
-                    Intent.EXTRA_TEXT,
-                    getString(R.string.check_it_out, item.title, item.desc)
+                    Intent.EXTRA_TEXT, getString(R.string.check_it_out, item.title, item.desc)
                 )
                 type = "text/plain"
             }
@@ -118,19 +93,15 @@ class DetailsFragment : Fragment(R.layout.fragment_details) {
         binding.detailsToolbar.setOnMenuItemClickListener {
             when (it.itemId) {
                 R.id.details_favourites -> setSnackBar(
-                    binding.detailsToolbar,
-                    getString(R.string.added_to_fav)
-                )
-                    .show()
+                    binding.detailsToolbar, getString(R.string.added_to_fav)
+                ).show()
 
                 R.id.details_for_later -> setSnackBar(
-                    binding.detailsToolbar,
-                    getString(R.string.saved_for_later)
+                    binding.detailsToolbar, getString(R.string.saved_for_later)
                 ).show()
 
                 R.id.details_selections -> setSnackBar(
-                    binding.detailsToolbar,
-                    getString(R.string.saved_for_later)
+                    binding.detailsToolbar, getString(R.string.saved_for_later)
                 ).show()
             }
             true
@@ -158,9 +129,7 @@ class DetailsFragment : Fragment(R.layout.fragment_details) {
     private fun setSnackBar(
         parent: View, message: String, onUndo: () -> Unit = {
             Toast.makeText(
-                requireContext(),
-                R.string.undone,
-                Toast.LENGTH_SHORT
+                requireContext(), R.string.undone, Toast.LENGTH_SHORT
             ).show()
         }
     ): Snackbar {
@@ -173,8 +142,7 @@ class DetailsFragment : Fragment(R.layout.fragment_details) {
             // white button color
             setActionTextColor(
                 ContextCompat.getColor(
-                    requireContext(),
-                    R.color.white_day_night
+                    requireContext(), R.color.white_day_night
                 )
             )
         }

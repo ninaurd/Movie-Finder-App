@@ -5,4 +5,7 @@
     <color name="white_day_night">#FFFFFFFF</color>
     <color name="main_blue">#3800B3</color>
     <color name="main_blue_lighter">#653800B3</color>
+    <color name="pink_pale">#FF9B96</color>
+    <color name="blue_light">#AFD8FF</color>
+    <color name="violet_basic">#A580D7</color>
 </resources>

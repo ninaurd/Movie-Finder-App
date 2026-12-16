@@ -2,7 +2,6 @@ package com.example.movieslookupmanual.adapters
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
-import android.widget.ImageView
 import androidx.recyclerview.widget.RecyclerView
 import com.example.movieslookupmanual.R
 import com.example.movieslookupmanual.data.GeneralRVType
@@ -10,7 +9,7 @@ import com.example.movieslookupmanual.data.SeriesData
 import com.example.movieslookupmanual.databinding.RvItemSeriesDataBinding
 import com.hannesdorfmann.adapterdelegates4.AbsListItemAdapterDelegate
 
-class SeriesAdapterDelegate(private val onItemClick: (SeriesData, ImageView) -> Unit) :
+class SeriesAdapterDelegate(private val onItemClick: (SeriesData) -> Unit) :
     AbsListItemAdapterDelegate<SeriesData, GeneralRVType, SeriesAdapterDelegate.SeriesVH>() {
     override fun isForViewType(item: GeneralRVType, list: List<GeneralRVType?>, pos: Int): Boolean {
         return item is SeriesData
@@ -36,9 +35,8 @@ class SeriesAdapterDelegate(private val onItemClick: (SeriesData, ImageView) -> 
                     dataClass.seasons,
                     dataClass.seasons
                 )
-            seriesIcon.transitionName = "poster_${dataClass.id}"
             root.setOnClickListener {
-                onItemClick(dataClass, seriesIcon)
+                onItemClick(dataClass)
             }
         }
     }
