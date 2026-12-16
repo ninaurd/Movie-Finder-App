@@ -6,6 +6,7 @@ import android.widget.Toast
 import androidx.activity.addCallback
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.navOptions
 import com.example.movieslookupmanual.databinding.ActivityMainBinding
@@ -16,16 +17,16 @@ class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        installSplashScreen()
         super.onCreate(savedInstanceState)
 //        enableEdgeToEdge()
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
         // preparing the navigation controller for toolbars
-        val navHostFragment = supportFragmentManager
-            .findFragmentById(R.id.nav_host_fragment) as NavHostFragment
+        val navHostFragment =
+            supportFragmentManager.findFragmentById(R.id.nav_host_fragment) as NavHostFragment
         val navController = navHostFragment.navController
-
 
         // toolbar toast - navigation
         binding.topToolbar.setNavigationOnClickListener {
@@ -85,23 +86,17 @@ class MainActivity : AppCompatActivity() {
             } else {
                 AlertDialog.Builder(
                     ContextThemeWrapper(
-                        this@MainActivity,
-                        R.style.ExitAlertDialogStyle
+                        this@MainActivity, R.style.ExitAlertDialogStyle
                     )
-                )
-                    .setTitle(R.string.really_exit)
-                    .setMessage(R.string.please_dont_exit)
+                ).setTitle(R.string.really_exit).setMessage(R.string.please_dont_exit)
                     .setIcon(R.drawable.ic_exit)
                     .setPositiveButton(R.string.yes) { _, _ -> finish() }
                     .setNegativeButton(R.string.no) { _, _ ->
-                        Toast.makeText(this@MainActivity, R.string.good, Toast.LENGTH_SHORT)
-                            .show()
-                    }
-                    .setNeutralButton(R.string.dunno) { _, _ ->
+                        Toast.makeText(this@MainActivity, R.string.good, Toast.LENGTH_SHORT).show()
+                    }.setNeutralButton(R.string.dunno) { _, _ ->
                         Toast.makeText(this@MainActivity, R.string.think_well, Toast.LENGTH_SHORT)
                             .show()
-                    }
-                    .show()
+                    }.show()
             }
         }
     }

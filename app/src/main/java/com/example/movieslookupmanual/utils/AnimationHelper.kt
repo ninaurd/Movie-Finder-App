@@ -41,10 +41,8 @@ object AnimationHelper {
 
             animator.duration = 500L
             animator.interpolator = AccelerateDecelerateInterpolator()
-
             rootView.visibility = View.VISIBLE
             animator.start()
         }
-
     }
 }

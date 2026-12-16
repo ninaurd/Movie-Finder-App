@@ -27,10 +27,9 @@ class FavFragment : Fragment(R.layout.fragment_fav) {
 
         // setting up the adapter
         binding.favRecycler.apply {
-            myAdapter =
-                RVAdapter { item: GeneralRVType ->
-                    findNavController().navigate(FavFragmentDirections.actionFavToDetails(item))
-                }
+            myAdapter = RVAdapter { item: GeneralRVType ->
+                findNavController().navigate(FavFragmentDirections.actionFavToDetails(item))
+            }
             adapter = myAdapter
         }
         //Кладем нашу БД в RV

@@ -27,67 +27,58 @@ class MainFragment : Fragment(R.layout.fragment_main) {
                 1999,
                 R.drawable.movie_ic_fight_club,
                 getString(R.string.fight_club)
-            ),
-            FilmData(
+            ), FilmData(
                 2,
                 getString(R.string.matrix_title),
                 1999,
                 R.drawable.movie_ic_matrix,
                 getString(R.string.matrix)
-            ),
-            FilmData(
+            ), FilmData(
                 3,
                 getString(R.string.the_housemaid_title),
                 2025,
                 R.drawable.movie_ic_the_housemaid,
                 getString(R.string.the_housemaid)
-            ),
-            SeriesData(
+            ), SeriesData(
                 4,
                 getString(R.string.money_heist_title),
                 "(2017-2021)",
                 5,
                 R.drawable.movie_ic_money_heist,
                 getString(R.string.money_heist)
-            ),
-            SeriesData(
+            ), SeriesData(
                 5,
                 getString(R.string.squid_game_title),
                 "(2021-2025)",
                 3,
                 R.drawable.movie_ic_squid_game,
                 getString(R.string.squid_game)
-            ),
-            FilmData(
+            ), FilmData(
                 6,
                 getString(R.string.the_substance_title),
                 2024,
                 R.drawable.movie_ic_the_substance,
                 getString(R.string.the_substance)
-            ),
-            FilmData(
+            ), FilmData(
                 7,
                 getString(R.string.untouchable_title),
                 2011,
                 R.drawable.movie_ic_untouchable,
                 getString(R.string.untouchable)
-            ),
-            SeriesData(
+            ), SeriesData(
                 8,
                 getString(R.string.blacklist_title),
                 "(2013-2023)",
                 10,
                 R.drawable.movie_ic_blacklist,
                 getString(R.string.blacklist)
-            ),
-            FilmData(
+            ), FilmData(
                 9,
                 getString(R.string.up_title),
                 2009,
                 R.drawable.movie_ic_up,
                 getString(R.string.up)
-            ),
-            FilmData(
+            ), FilmData(
                 10,
                 getString(R.string.wicker_park_title),
                 2004,
