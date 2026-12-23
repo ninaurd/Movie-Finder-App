@@ -8,22 +8,29 @@ import android.graphics.RectF
 import android.graphics.Typeface
 import android.util.AttributeSet
 import android.view.View
+import androidx.core.content.ContextCompat
 import com.example.movieslookupmanual.R
 
 class RatingDonutView @JvmOverloads constructor(
-    context: Context, attributeSet: AttributeSet? = null) : View(context, attributeSet) {
+    context: Context, attributeSet: AttributeSet? = null
+) : View(context, attributeSet) {
     //Овал для рисования сегментов прогресс бара
     private val oval = RectF()
+
     //Координаты центра View, а также Radius
     private var radius: Float = 0f
     private var centerX: Float = 0f
     private var centerY: Float = 0f
+
     //Толщина линии прогресса
     private var stroke = 10f
+
     //Значение прогресса от 0 - 100
     private var progress = 50
+
     //Значения размера текста внутри кольца
-    private var scaleSize = 60f
+    private val digitSize = 60f
+
     //Краски для наших фигур
     private lateinit var strokePaint: Paint
     private lateinit var digitPaint: Paint
@@ -31,18 +38,22 @@ class RatingDonutView @JvmOverloads constructor(
 
     init {
         //Получаем атрибуты и устанавливаем их в соответствующие поля
-        val a =
+        val attrs =
             context.theme.obtainStyledAttributes(attributeSet, R.styleable.RatingDonutView, 0, 0)
         try {
-            stroke = a.getFloat(
-                R.styleable.RatingDonutView_stroke, stroke)
-            progress = a.getInt(R.styleable.RatingDonutView_progress, progress)
+            stroke = attrs.getDimension(
+                R.styleable.RatingDonutView_stroke, stroke
+            )
+            progress = attrs.getInt(
+                R.styleable.RatingDonutView_progress, progress
+            )
         } finally {
-            a.recycle()
+            attrs.recycle()
         }
         //Инициализируем первоначальные краски
         initPaint()
     }
+
     override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
         centerX = w / 2f
         centerY = h / 2f
@@ -54,13 +65,6 @@ class RatingDonutView @JvmOverloads constructor(
         val resolvedHeight = resolveSize(300, heightMeasureSpec)
         setMeasuredDimension(resolvedWidth, resolvedHeight)
     }
-
-//    private fun chooseDimension(mode: Int, size: Int) =
-//        when (mode) {
-//            MeasureSpec.AT_MOST, MeasureSpec.EXACTLY -> size
-//            else -> 300
-//        }
-
 
     private fun initPaint() {
         //Краска для колец
@@ -78,7 +82,7 @@ class RatingDonutView @JvmOverloads constructor(
             style = Paint.Style.FILL_AND_STROKE
             strokeWidth = 2f
             setShadowLayer(5f, 0f, 0f, Color.DKGRAY)
-            textSize = scaleSize
+            textSize = digitSize
             typeface = Typeface.SANS_SERIF
             color = getPaintColor(progress)
             isAntiAlias = true
@@ -89,26 +93,23 @@ class RatingDonutView @JvmOverloads constructor(
             color = Color.DKGRAY
         }
     }
-    private fun getPaintColor(progress: Int): Int = when(progress) {
-        in 0 .. 25 -> Color.parseColor("#e84258")
-        in 26 .. 50 -> Color.parseColor("#fd8060")
-        in 51 .. 75 -> Color.parseColor("#fee191")
-        else -> Color.parseColor("#b0d8a4")
+
+    private fun getPaintColor(progress: Int): Int = when (progress) {
+        in 0..25 -> ContextCompat.getColor(context, R.color.red_low_rating)
+        in 26..50 -> ContextCompat.getColor(context, R.color.orange_average_rating)
+        in 51..75 -> ContextCompat.getColor(context, R.color.yellow_ok_rating)
+        else -> ContextCompat.getColor(context, R.color.green_high_rating)
     }
+
     private fun drawRating(canvas: Canvas) {
-        //Здесь мы можем регулировать размер нашего кольца
         val scale = radius * 0.8f
-        //Сохраняем канвас
         canvas.save()
-        //Перемещаем нулевые координаты канваса в центр, вы помните, так проще рисовать все круглое
         canvas.translate(centerX, centerY)
-        //Устанавливаем размеры под наш овал
-        oval.set(0f - scale, 0f - scale, scale , scale)
+        oval.set(0f - scale, 0f - scale, scale, scale)
         //Рисуем задний фон(Желательно его отрисовать один раз в bitmap, так как он статичный)
         canvas.drawCircle(0f, 0f, radius, circlePaint)
         //Рисуем "арки", из них и будет состоять наше кольцо + у нас тут специальный метод
         canvas.drawArc(oval, -90f, convertProgressToDegrees(progress), false, strokePaint)
-        //Восстанавливаем канвас
         canvas.restore()
     }
 
@@ -124,7 +125,7 @@ class RatingDonutView @JvmOverloads constructor(
         var advance = 0f
         for (width in widths) advance += width
         //Рисуем наш текст
-        canvas.drawText(message, centerX - advance / 2, centerY  + advance / 4, digitPaint)
+        canvas.drawText(message, centerX - advance / 2, centerY + advance / 4, digitPaint)
     }
 
     override fun onDraw(canvas: Canvas) {

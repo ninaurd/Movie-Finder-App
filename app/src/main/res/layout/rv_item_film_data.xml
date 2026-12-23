@@ -19,7 +19,7 @@
         android:translationZ="1dp"
         app:layout_constraintBottom_toBottomOf="@id/image_cardView"
         app:layout_constraintStart_toStartOf="@id/image_cardView"
-        app:stroke="10"
+        app:stroke="3dp"
         tools:progress="75" />
 
     <!-- CardView for the rounded corners -->

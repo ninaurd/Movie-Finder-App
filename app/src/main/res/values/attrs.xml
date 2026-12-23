@@ -2,6 +2,6 @@
 <resources>
 <declare-styleable name="RatingDonutView">
     <attr name="progress" format="integer" />
-    <attr name="stroke" format="float" />
+    <attr name="stroke" format="dimension" />
 </declare-styleable>
 </resources>
