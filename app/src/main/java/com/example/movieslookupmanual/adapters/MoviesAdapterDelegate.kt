@@ -29,6 +29,7 @@ class MoviesAdapterDelegate(private val onItemClick: (FilmData) -> Unit) :
             moviesTitleText.text = dataClass.title
             yearsText.text = dataClass.year.toString()
             descText.text = dataClass.desc
+            customRatingView.setProgress((dataClass.rating * 10).toInt())
             root.setOnClickListener {
                 onItemClick(dataClass)
             }

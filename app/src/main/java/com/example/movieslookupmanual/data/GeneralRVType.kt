@@ -7,5 +7,6 @@ interface GeneralRVType : Parcelable {
     val title: String
     val desc: String
     val poster: Int
+    var rating: Float
     var isFav: Boolean
 }

@@ -26,64 +26,74 @@ class MainFragment : Fragment(R.layout.fragment_main) {
                 getString(R.string.fight_club_title),
                 1999,
                 R.drawable.movie_ic_fight_club,
-                getString(R.string.fight_club)
+                getString(R.string.fight_club),
+                8.8f
             ), FilmData(
                 2,
                 getString(R.string.matrix_title),
                 1999,
                 R.drawable.movie_ic_matrix,
-                getString(R.string.matrix)
+                getString(R.string.matrix),
+                8.7f
             ), FilmData(
                 3,
                 getString(R.string.the_housemaid_title),
                 2025,
                 R.drawable.movie_ic_the_housemaid,
-                getString(R.string.the_housemaid)
+                getString(R.string.the_housemaid),
+                6.7f
             ), SeriesData(
                 4,
                 getString(R.string.money_heist_title),
                 "(2017-2021)",
                 5,
                 R.drawable.movie_ic_money_heist,
-                getString(R.string.money_heist)
+                getString(R.string.money_heist),
+                8.2f
             ), SeriesData(
                 5,
                 getString(R.string.squid_game_title),
                 "(2021-2025)",
                 3,
                 R.drawable.movie_ic_squid_game,
-                getString(R.string.squid_game)
+                getString(R.string.squid_game),
+                7.9f
             ), FilmData(
                 6,
                 getString(R.string.the_substance_title),
                 2024,
                 R.drawable.movie_ic_the_substance,
-                getString(R.string.the_substance)
+                getString(R.string.the_substance),
+                7.2f
             ), FilmData(
                 7,
                 getString(R.string.untouchable_title),
                 2011,
                 R.drawable.movie_ic_untouchable,
-                getString(R.string.untouchable)
+                getString(R.string.untouchable),
+                8.5f
             ), SeriesData(
                 8,
                 getString(R.string.blacklist_title),
                 "(2013-2023)",
                 10,
                 R.drawable.movie_ic_blacklist,
-                getString(R.string.blacklist)
+                getString(R.string.blacklist),
+                7.9f
             ), FilmData(
                 9,
                 getString(R.string.up_title),
                 2009,
                 R.drawable.movie_ic_up,
-                getString(R.string.up)
+                getString(R.string.up),
+                8.3f
             ), FilmData(
                 10,
                 getString(R.string.wicker_park_title),
                 2004,
                 R.drawable.movie_ic_wicker_park,
-                getString(R.string.wicker_park)
+                getString(R.string.wicker_park),
+                6.9f
             )
         )
     }

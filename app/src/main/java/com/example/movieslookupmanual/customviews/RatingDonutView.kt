@@ -147,4 +147,13 @@ class RatingDonutView @JvmOverloads constructor(
         drawText(canvas)
     }
 
+    fun setProgress(pr: Int) {
+        //Кладем новое значение в наше поле класса
+        progress = pr
+        //Создаем краски с новыми цветами
+        initPaint()
+        //вызываем перерисовку View
+        invalidate()
+    }
+
 }

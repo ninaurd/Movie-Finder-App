@@ -35,6 +35,7 @@ class SeriesAdapterDelegate(private val onItemClick: (SeriesData) -> Unit) :
                     dataClass.seasons,
                     dataClass.seasons
                 )
+            customRatingView.setProgress((dataClass.rating * 10).toInt())
             root.setOnClickListener {
                 onItemClick(dataClass)
             }
