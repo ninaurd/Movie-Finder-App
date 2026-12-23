@@ -19,8 +19,8 @@
         android:translationZ="1dp"
         app:layout_constraintBottom_toBottomOf="@id/image_cardView"
         app:layout_constraintStart_toStartOf="@id/image_cardView"
-        tools:progress="32"
-        app:stroke="10" />
+        app:stroke="10"
+        tools:progress="80" />
 
     <!-- CardView for the rounded corners -->
     <androidx.cardview.widget.CardView
@@ -28,8 +28,8 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         app:cardBackgroundColor="@android:color/transparent"
-        app:cardElevation="0dp"
         app:cardCornerRadius="12dp"
+        app:cardElevation="0dp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 

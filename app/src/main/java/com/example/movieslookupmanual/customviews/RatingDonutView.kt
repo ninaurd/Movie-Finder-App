@@ -44,35 +44,22 @@ class RatingDonutView @JvmOverloads constructor(
         initPaint()
     }
     override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
-        radius = if (width > height) {
-            height.div(2f)
-        } else {
-            width.div(2f)
-        }
+        centerX = w / 2f
+        centerY = h / 2f
+        radius = minOf(w, h) / 2f
     }
 
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
-        val widthMode = MeasureSpec.getMode(widthMeasureSpec)
-        val widthSize = MeasureSpec.getSize(widthMeasureSpec)
-
-        val heightMode = MeasureSpec.getMode(heightMeasureSpec)
-        val heightSize = MeasureSpec.getSize(heightMeasureSpec)
-
-        val chosenWidth = chooseDimension(widthMode, widthSize)
-        val chosenHeight = chooseDimension(heightMode, heightSize)
-
-        val minSide = Math.min(chosenWidth, chosenHeight)
-        centerX = minSide.div(2f)
-        centerY = minSide.div(2f)
-
-        setMeasuredDimension(minSide, minSide)
+        val resolvedWidth = resolveSize(300, widthMeasureSpec)
+        val resolvedHeight = resolveSize(300, heightMeasureSpec)
+        setMeasuredDimension(resolvedWidth, resolvedHeight)
     }
 
-    private fun chooseDimension(mode: Int, size: Int) =
-        when (mode) {
-            MeasureSpec.AT_MOST, MeasureSpec.EXACTLY -> size
-            else -> 300
-        }
+//    private fun chooseDimension(mode: Int, size: Int) =
+//        when (mode) {
+//            MeasureSpec.AT_MOST, MeasureSpec.EXACTLY -> size
+//            else -> 300
+//        }
 
 
     private fun initPaint() {
