@@ -6,4 +6,17 @@
     </style>
 
     <style name="Theme.MoviesLookupManual" parent="Base.Theme.MoviesLookupManual" />
+
+    <style name="Theme.MoviesLookupManual.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">
+            @color/violet_basic
+        </item>
+        <item name="windowSplashScreenAnimatedIcon">
+            @drawable/splash_vector_anim
+        </item>
+        <item name="postSplashScreenTheme">
+            @style/Theme.MoviesLookupManual
+        </item>
+    </style>
+
 </resources>
