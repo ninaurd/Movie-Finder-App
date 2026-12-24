@@ -21,7 +21,7 @@ class RatingDonutView @JvmOverloads constructor(
     private var centerY: Float = 0f
     private var stroke = 10f
     private var progress = 50
-    private val digitSize = 60f
+    private val digitSize = 45f
 
     init {
         // setting up our custom attributes
@@ -33,7 +33,7 @@ class RatingDonutView @JvmOverloads constructor(
             )
             progress = attrs.getInt(
                 R.styleable.RatingDonutView_progress, progress
-            )
+            ).coerceIn(0, 100)
         } finally {
             attrs.recycle()
         }
@@ -62,7 +62,7 @@ class RatingDonutView @JvmOverloads constructor(
         isAntiAlias = true
     }
 
-    // size recalculations here
+    // all size recalculations here - only when needed
     override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
         centerX = w / 2f
         centerY = h / 2f
@@ -79,9 +79,9 @@ class RatingDonutView @JvmOverloads constructor(
         setMeasuredDimension(resolvedWidth, resolvedHeight)
     }
 
-    // getting rating based paint color
+    // getting rating based paint color from resources
     private fun getPaintColor(progress: Int): Int {
-            val colorRes = when (progress) {
+        val colorRes = when (progress) {
             in 0..25 -> R.color.red_low_rating
             in 26..50 -> R.color.orange_average_rating
             in 51..75 -> R.color.yellow_ok_rating
@@ -115,13 +115,17 @@ class RatingDonutView @JvmOverloads constructor(
         drawRatingDigits(canvas)
     }
 
-    fun setProgress(thisProgress: Int) {
-        progress = thisProgress
-
+    fun setProgress(newProgress: Int) {
+        // adjusting within the range
+        val validProgress = newProgress.coerceIn(0, 100)
+        // checking for changes
+        if (progress == validProgress) return
+        // updating if changed and painting with the right color
+        progress = validProgress
         val newColor = getPaintColor(progress)
         strokePaint.color = newColor
         digitPaint.color = newColor
-
+        // requesting a redraw - only if changed
         invalidate()
     }
 }
