@@ -9,6 +9,7 @@ import android.graphics.Typeface
 import android.util.AttributeSet
 import android.view.View
 import androidx.core.content.ContextCompat
+import androidx.core.graphics.withTranslation
 import com.example.movieslookupmanual.R
 import java.util.Locale
 
@@ -92,11 +93,10 @@ class RatingDonutView @JvmOverloads constructor(
 
     // drawing the circle and the rating-based open arc
     private fun drawRatingShape(canvas: Canvas) {
-        canvas.save()
-        canvas.translate(centerX, centerY)
-        canvas.drawCircle(0f, 0f, radius, bgPaint)
-        canvas.drawArc(oval, -90f, progress * 3.6f, false, strokePaint)
-        canvas.restore()
+        canvas.withTranslation(centerX, centerY) {
+            canvas.drawCircle(0f, 0f, radius, bgPaint)
+            canvas.drawArc(oval, -90f, progress * 3.6f, false, strokePaint)
+        }
     }
 
     private fun drawRatingDigits(canvas: Canvas) {
