@@ -8,4 +8,8 @@
     <color name="pink_pale">#FF9B96</color>
     <color name="blue_light">#AFD8FF</color>
     <color name="violet_basic">#A580D7</color>
+    <color name="red_low_rating">#E84258</color>
+    <color name="orange_average_rating">#FD8060</color>
+    <color name="yellow_ok_rating">#FEE191</color>
+    <color name="green_high_rating">#B0D8A4</color>
 </resources>
