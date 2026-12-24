@@ -10,31 +10,18 @@ import android.util.AttributeSet
 import android.view.View
 import androidx.core.content.ContextCompat
 import com.example.movieslookupmanual.R
+import kotlin.unaryMinus
 
 class RatingDonutView @JvmOverloads constructor(
     context: Context, attributeSet: AttributeSet? = null
 ) : View(context, attributeSet) {
-    //Овал для рисования сегментов прогресс бара
     private val oval = RectF()
-
-    //Координаты центра View, а также Radius
     private var radius: Float = 0f
     private var centerX: Float = 0f
     private var centerY: Float = 0f
-
-    //Толщина линии прогресса
     private var stroke = 10f
-
-    //Значение прогресса от 0 - 100
     private var progress = 50
-
-    //Значения размера текста внутри кольца
     private val digitSize = 60f
-
-    //Краски для наших фигур
-    private lateinit var strokePaint: Paint
-    private lateinit var digitPaint: Paint
-    private lateinit var circlePaint: Paint
 
     init {
         //Получаем атрибуты и устанавливаем их в соответствующие поля
@@ -50,70 +37,66 @@ class RatingDonutView @JvmOverloads constructor(
         } finally {
             attrs.recycle()
         }
-        //Инициализируем первоначальные краски
-        initPaint()
     }
 
+    // creating Paint objects once for each View instance
+    private val digitPaint = Paint().apply {
+        style = Paint.Style.FILL_AND_STROKE
+        strokeWidth = 2f
+        setShadowLayer(5f, 0f, 0f, Color.DKGRAY)
+        textSize = digitSize
+        typeface = Typeface.SANS_SERIF
+        color = getPaintColor(progress)
+        isAntiAlias = true
+    }
+    private val strokePaint = Paint().apply {
+        style = Paint.Style.STROKE
+        strokeWidth = stroke
+        color = getPaintColor(progress)
+        isAntiAlias = true
+    }
+    private val bgPaint = Paint().apply {
+        style = Paint.Style.FILL
+        color = Color.DKGRAY
+        isAntiAlias = true
+    }
+
+    // size recalculations here
     override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
         centerX = w / 2f
         centerY = h / 2f
         radius = minOf(w, h) / 2f
+
+        val scale = radius * 0.8f
+        oval.set(-scale, -scale, scale, scale)
     }
 
+    // optimized onMeasure()
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
         val resolvedWidth = resolveSize(300, widthMeasureSpec)
         val resolvedHeight = resolveSize(300, heightMeasureSpec)
         setMeasuredDimension(resolvedWidth, resolvedHeight)
     }
 
-    private fun initPaint() {
-        //Краска для колец
-        strokePaint = Paint().apply {
-            style = Paint.Style.STROKE
-            //Сюда кладем значение из поля класса, потому как у нас краски будут видоизменяться
-            strokeWidth = stroke
-            //Цвет мы тоже будем получать в специальном методе, потому что в зависимости от рейтинга
-            //мы будем менять цвет нашего кольца
-            color = getPaintColor(progress)
-            isAntiAlias = true
+    // getting rating based paint color
+    private fun getPaintColor(progress: Int): Int {
+            val colorRes = when (progress) {
+            in 0..25 -> R.color.red_low_rating
+            in 26..50 -> R.color.orange_average_rating
+            in 51..75 -> R.color.yellow_ok_rating
+            else -> R.color.green_high_rating
         }
-        //Краска для цифр
-        digitPaint = Paint().apply {
-            style = Paint.Style.FILL_AND_STROKE
-            strokeWidth = 2f
-            setShadowLayer(5f, 0f, 0f, Color.DKGRAY)
-            textSize = digitSize
-            typeface = Typeface.SANS_SERIF
-            color = getPaintColor(progress)
-            isAntiAlias = true
-        }
-        //Краска для заднего фона
-        circlePaint = Paint().apply {
-            style = Paint.Style.FILL
-            color = Color.DKGRAY
-        }
+        return ContextCompat.getColor(context, colorRes)
     }
 
-    private fun getPaintColor(progress: Int): Int = when (progress) {
-        in 0..25 -> ContextCompat.getColor(context, R.color.red_low_rating)
-        in 26..50 -> ContextCompat.getColor(context, R.color.orange_average_rating)
-        in 51..75 -> ContextCompat.getColor(context, R.color.yellow_ok_rating)
-        else -> ContextCompat.getColor(context, R.color.green_high_rating)
-    }
-
+    // drawing the circle and the open arc
     private fun drawRating(canvas: Canvas) {
-        val scale = radius * 0.8f
         canvas.save()
         canvas.translate(centerX, centerY)
-        oval.set(0f - scale, 0f - scale, scale, scale)
-        //Рисуем задний фон(Желательно его отрисовать один раз в bitmap, так как он статичный)
-        canvas.drawCircle(0f, 0f, radius, circlePaint)
-        //Рисуем "арки", из них и будет состоять наше кольцо + у нас тут специальный метод
-        canvas.drawArc(oval, -90f, convertProgressToDegrees(progress), false, strokePaint)
+        canvas.drawCircle(0f, 0f, radius, bgPaint)
+        canvas.drawArc(oval, -90f, progress * 3.6f, false, strokePaint)
         canvas.restore()
     }
-
-    private fun convertProgressToDegrees(progress: Int): Float = progress * 3.6f
 
     private fun drawText(canvas: Canvas) {
         //Форматируем текст, чтобы мы выводили дробное число с одной цифрой после точки
@@ -128,20 +111,19 @@ class RatingDonutView @JvmOverloads constructor(
         canvas.drawText(message, centerX - advance / 2, centerY + advance / 4, digitPaint)
     }
 
+    // calling our drawing methods
     override fun onDraw(canvas: Canvas) {
-        //Рисуем кольцо и задний фон
         drawRating(canvas)
-        //Рисуем цифры
         drawText(canvas)
     }
 
-    fun setProgress(pr: Int) {
-        //Кладем новое значение в наше поле класса
-        progress = pr
-        //Создаем краски с новыми цветами
-        initPaint()
-        //вызываем перерисовку View
+    fun setProgress(thisProgress: Int) {
+        progress = thisProgress
+
+        val newColor = getPaintColor(progress)
+        strokePaint.color = newColor
+        digitPaint.color = newColor
+
         invalidate()
     }
-
 }
