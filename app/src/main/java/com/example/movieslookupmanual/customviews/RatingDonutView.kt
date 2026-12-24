@@ -10,7 +10,7 @@ import android.util.AttributeSet
 import android.view.View
 import androidx.core.content.ContextCompat
 import com.example.movieslookupmanual.R
-import kotlin.unaryMinus
+import java.util.Locale
 
 class RatingDonutView @JvmOverloads constructor(
     context: Context, attributeSet: AttributeSet? = null
@@ -24,7 +24,7 @@ class RatingDonutView @JvmOverloads constructor(
     private val digitSize = 60f
 
     init {
-        //Получаем атрибуты и устанавливаем их в соответствующие поля
+        // setting up our custom attributes
         val attrs =
             context.theme.obtainStyledAttributes(attributeSet, R.styleable.RatingDonutView, 0, 0)
         try {
@@ -47,6 +47,7 @@ class RatingDonutView @JvmOverloads constructor(
         textSize = digitSize
         typeface = Typeface.SANS_SERIF
         color = getPaintColor(progress)
+        textAlign = Paint.Align.CENTER
         isAntiAlias = true
     }
     private val strokePaint = Paint().apply {
@@ -89,8 +90,8 @@ class RatingDonutView @JvmOverloads constructor(
         return ContextCompat.getColor(context, colorRes)
     }
 
-    // drawing the circle and the open arc
-    private fun drawRating(canvas: Canvas) {
+    // drawing the circle and the rating-based open arc
+    private fun drawRatingShape(canvas: Canvas) {
         canvas.save()
         canvas.translate(centerX, centerY)
         canvas.drawCircle(0f, 0f, radius, bgPaint)
@@ -99,21 +100,17 @@ class RatingDonutView @JvmOverloads constructor(
     }
 
     private fun drawText(canvas: Canvas) {
-        //Форматируем текст, чтобы мы выводили дробное число с одной цифрой после точки
-        val message = String.format("%.1f", progress / 10f)
-        //Получаем ширину и высоту текста, чтобы компенсировать их при отрисовке, чтобы текст был
-        //точно в центре
-        val widths = FloatArray(message.length)
-        digitPaint.getTextWidths(message, widths)
-        var advance = 0f
-        for (width in widths) advance += width
-        //Рисуем наш текст
-        canvas.drawText(message, centerX - advance / 2, centerY + advance / 4, digitPaint)
+        // one digit after dot formatting for rating
+        val ratingText = String.format(Locale.US, "%.1f", progress / 10f)
+        // getting the length of the String with a dedicated Paint method
+        val textWidth = digitPaint.measureText(ratingText)
+        // drawing the text aligned in the center
+        canvas.drawText(ratingText, centerX - textWidth / 2, centerY + textWidth / 4, digitPaint)
     }
 
     // calling our drawing methods
     override fun onDraw(canvas: Canvas) {
-        drawRating(canvas)
+        drawRatingShape(canvas)
         drawText(canvas)
     }
 
