@@ -1,5 +1,6 @@
 package com.example.movieslookupmanual.customviews
 
+import android.animation.ValueAnimator
 import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Color
@@ -39,6 +40,10 @@ class RatingDonutView @JvmOverloads constructor(
             attrs.recycle()
         }
     }
+
+    // animation variables
+    private var progressAnimator: ValueAnimator? = null
+    private var animatedProgress = progress.toFloat()
 
     // creating Paint objects once for each View instance
     private val digitPaint = Paint().apply {
@@ -95,7 +100,8 @@ class RatingDonutView @JvmOverloads constructor(
     private fun drawRatingShape(canvas: Canvas) {
         canvas.withTranslation(centerX, centerY) {
             canvas.drawCircle(0f, 0f, radius, bgPaint)
-            canvas.drawArc(oval, -90f, progress * 3.6f, false, strokePaint)
+            // drawing the progress bar considering the animation
+            canvas.drawArc(oval, -90f, animatedProgress * 3.6f, false, strokePaint)
         }
     }
 
@@ -115,17 +121,31 @@ class RatingDonutView @JvmOverloads constructor(
         drawRatingDigits(canvas)
     }
 
+    // animated progress bar updating
     fun setProgress(newProgress: Int) {
         // adjusting within the range
         val validProgress = newProgress.coerceIn(0, 100)
         // checking for changes
         if (progress == validProgress) return
-        // updating if changed and painting with the right color
+        // cancelling animation if already running
+        progressAnimator?.cancel()
+        // updating the progress bar if changed and painting with the right color
         progress = validProgress
         val newColor = getPaintColor(progress)
         strokePaint.color = newColor
         digitPaint.color = newColor
-        // requesting a redraw - only if changed
+        // resetting the progress bar before the new animation
+        animatedProgress = 0f
         invalidate()
+        // setting up and starting the animation with a small delay
+        progressAnimator = ValueAnimator.ofFloat(0f, progress.toFloat()).apply {
+            startDelay = 300L
+            duration = 1000L
+            addUpdateListener {
+                animatedProgress = it.animatedValue as Float
+                invalidate()
+            }
+            start()
+        }
     }
 }
