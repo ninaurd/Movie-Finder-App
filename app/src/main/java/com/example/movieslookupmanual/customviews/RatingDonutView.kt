@@ -99,19 +99,20 @@ class RatingDonutView @JvmOverloads constructor(
         canvas.restore()
     }
 
-    private fun drawText(canvas: Canvas) {
+    private fun drawRatingDigits(canvas: Canvas) {
         // one digit after dot formatting for rating
         val ratingText = String.format(Locale.US, "%.1f", progress / 10f)
-        // getting the length of the String with a dedicated Paint method
-        val textWidth = digitPaint.measureText(ratingText)
-        // drawing the text aligned in the center
-        canvas.drawText(ratingText, centerX - textWidth / 2, centerY + textWidth / 4, digitPaint)
+        // calculating the center vertically with Paint ascent and descent methods
+        val textY = centerY - (digitPaint.ascent() + digitPaint.descent()) / 2f
+        // drawing the aligned and formatted text (horizontal alignment already applied in the
+        // Paint object)
+        canvas.drawText(ratingText, centerX, textY, digitPaint)
     }
 
-    // calling our drawing methods
+    // calling our own drawing methods
     override fun onDraw(canvas: Canvas) {
         drawRatingShape(canvas)
-        drawText(canvas)
+        drawRatingDigits(canvas)
     }
 
     fun setProgress(thisProgress: Int) {
